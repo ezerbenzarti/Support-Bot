@@ -1,0 +1,50 @@
+# SupportBot configuration. Paths are relative to the project root.
+
+corpus:
+  repo_dir: data/raw/hf-transformers/docs/source/en
+  version: v4.46.3
+  doc_url: https://huggingface.co/docs/transformers/v4.46.3/en/
+  # model_doc/ has ~300 near-identical model pages; keep only a few popular ones
+  model_doc_whitelist: [bert, gpt2, llama, t5, roberta, distilbert, bart, mistral, whisper, vit]
+  skip_dirs: [internal]
+
+chunking:
+  max_words: 260        # ~350 tokens, safe under the 512-token embedder limit
+  overlap_words: 40
+  min_words: 25
+
+paths:
+  chunks: data/processed/chunks.jsonl
+  index_dir: data/index
+  log_db: logs/interactions.db
+  escalations: logs/escalations.jsonl
+
+models:
+  embedder: BAAI/bge-small-en-v1.5
+  query_prefix: "Represent this sentence for searching relevant passages: "
+  reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
+
+retrieval:
+  dense_k: 30
+  bm25_k: 30
+  rrf_k: 60
+  candidates: 20        # fused candidates sent to the re-ranker
+  final_k: 4            # passages given to the LLM
+
+confidence:
+  # Thresholds on the top re-ranker probability (calibrated with scripts/evaluate.py: in-scope >= 0.976, out-of-scope <= 0.003)
+  high: 0.90
+  low: 0.05
+  # Post-hoc citation attribution: an answer sentence is linked to its most similar passage
+  # when cosine >= support (grounded sentences scored 0.64-0.91, invented ones 0.41-0.58).
+  support: 0.62
+  max_unsupported: 0.34       # above this share of unsupported sentences, "high" becomes "medium"
+  escalate_unsupported: 0.67  # at or above this share, the answer is treated as not grounded: escalate
+
+llm:
+  backend: auto         # auto | hf | anthropic | ollama | extractive
+  max_new_tokens: 350
+  hf_model: Qwen/Qwen2.5-1.5B-Instruct
+  anthropic_model: claude-opus-5-5
+  ollama_model: qwen2.5:3b
+  ollama_url: http://localhost:11434

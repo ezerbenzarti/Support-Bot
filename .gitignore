@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/index/
+data/processed/
+logs/
+.env
+.streamlit/secrets.toml
+eval/results/run_log.txt

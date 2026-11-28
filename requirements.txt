@@ -1,0 +1,14 @@
+# Python 3.10–3.12. For GPU, install torch first from https://pytorch.org (e.g. the cu124 wheel).
+torch>=2.3
+transformers>=4.46,<5
+sentence-transformers>=3.2
+accelerate>=0.33
+faiss-cpu>=1.8
+rank-bm25>=0.2.2
+streamlit>=1.38
+pyyaml>=6.0
+pandas>=2.0
+matplotlib>=3.8
+python-dotenv>=1.0
+requests>=2.31
+anthropic>=0.40   # optional: only for the Claude backend

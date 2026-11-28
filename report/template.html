@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>SupportBot : chatbot de support client avec RAG</title>
+<style>
+  @page { size: A4; margin: 22mm 20mm 22mm 20mm; }
+  :root { --ink: #1c2433; --muted: #5a6475; --accent: #2f62ae; --line: #d9dee7; --soft: #f3f5f9; }
+  html { font-size: 10.5pt; }
+  body { font-family: Cambria, Georgia, "Times New Roman", serif; color: var(--ink); line-height: 1.5; margin: 0; }
+  h1, h2, h3, .cover, th, .caption, .kpi { font-family: "Segoe UI", Calibri, Arial, sans-serif; }
+  h1 { font-size: 22pt; margin: 0 0 6pt; color: var(--ink); }
+  h2 { font-size: 14pt; color: var(--accent); margin: 18pt 0 6pt; border-bottom: 1px solid var(--line); padding-bottom: 3pt; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; text-align: justify; }
+  ul, ol { margin: 0 0 8pt 16pt; padding: 0; }
+  li { margin-bottom: 3pt; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: var(--soft); padding: 0 2pt; border-radius: 2pt; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 8.5pt; background: var(--soft); border: 1px solid var(--line); border-radius: 4pt; padding: 7pt 9pt; white-space: pre-wrap; break-inside: avoid; margin: 0 0 8pt; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 6pt; font-size: 9.5pt; break-inside: avoid; }
+  th { background: var(--soft); text-align: left; font-weight: 600; }
+  th, td { border: 1px solid var(--line); padding: 3.5pt 6pt; vertical-align: top; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.best td { font-weight: 700; }
+  figure { margin: 6pt 0 10pt; break-inside: avoid; text-align: center; }
+  figure img, figure svg { max-width: 100%; }
+  .caption { font-size: 8.5pt; color: var(--muted); margin-top: 3pt; text-align: center; }
+  .cover { height: 245mm; display: flex; flex-direction: column; justify-content: center; break-after: page; }
+  .cover .kicker { font-size: 10pt; letter-spacing: 1.5pt; color: var(--accent); font-weight: 600; text-transform: uppercase; }
+  .cover h1 { font-size: 28pt; line-height: 1.15; margin: 10pt 0; }
+  .cover .sub { font-size: 13pt; color: var(--muted); margin-bottom: 30pt; }
+  .cover table { width: auto; font-size: 10.5pt; }
+  .cover td { border: none; padding: 2pt 14pt 2pt 0; }
+  .cover td:first-child { color: var(--muted); }
+  .kpis { display: flex; gap: 8pt; margin: 6pt 0 10pt; break-inside: avoid; }
+  .kpi { flex: 1; border: 1px solid var(--line); border-radius: 5pt; padding: 7pt 9pt; }
+  .kpi b { display: block; font-size: 16pt; color: var(--accent); }
+  .kpi span { font-size: 8.5pt; color: var(--muted); }
+  .dialog { border: 1px solid var(--line); border-radius: 5pt; padding: 7pt 10pt; margin: 0 0 8pt; }
+  .dialog .q { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-weight: 600; margin-bottom: 4pt; }
+  .dialog .a { white-space: pre-wrap; font-size: 9.5pt; }
+  .dialog .meta { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 8.5pt; color: var(--muted); margin-top: 4pt; }
+  .toc ol { list-style: none; margin-left: 0; }
+  .toc li { border-bottom: 1px dotted var(--line); padding: 2pt 0; }
+  .note { border-left: 3pt solid var(--accent); background: var(--soft); padding: 6pt 9pt; margin: 6pt 0 9pt; font-size: 9.5pt; break-inside: avoid; }
+  .pb { break-before: page; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="kicker">Master DSSD · Traitement automatique des langues</div>
+  <h1>SupportBot : un chatbot de support client fondé sur un pipeline RAG</h1>
+  <div class="sub">Projet 3 : assistant de support technique pour la bibliothèque Hugging Face Transformers</div>
+  <table>
+    <tr><td>Étudiant</td><td>$author</td></tr>
+    <tr><td>Enseignant</td><td>Dr Riadh Bouslimi</td></tr>
+    <tr><td>Établissement</td><td>ESEN, Université de la Manouba</td></tr>
+    <tr><td>Date</td><td>$date</td></tr>
+    <tr><td>Dépôt GitHub</td><td>$repo_url</td></tr>
+  </table>
+</section>
+
+<section class="toc">
+  <h2>Sommaire</h2>
+  <ol>
+    <li>1. Problème et objectifs</li>
+    <li>2. Corpus et prétraitement</li>
+    <li>3. Architecture logicielle</li>
+    <li>4. Pipeline de recherche (retrieval)</li>
+    <li>5. Génération de la réponse et citations</li>
+    <li>6. Gestion de l'incertitude et escalade</li>
+    <li>7. Interface et journalisation</li>
+    <li>8. Évaluation expérimentale</li>
+    <li>9. Exemples de conversations</li>
+    <li>10. Analyse critique et pistes d'amélioration</li>
+    <li>11. Conclusion</li>
+    <li>Annexe : installation et exécution</li>
+  </ol>
+</section>
+
+<h2>1. Problème et objectifs</h2>
+<p>Un service de support technique reçoit beaucoup de questions répétitives dont la réponse se trouve déjà dans la documentation du produit. L'objectif du projet est de construire un assistant conversationnel qui joue le rôle d'un agent de premier niveau : il répond aux questions courantes sur un logiciel en s'appuyant sur sa documentation officielle, cite ses sources, et sait reconnaître les cas où il n'est pas fiable pour proposer une escalade vers un expert humain.</p>
+<p>Le produit choisi est la bibliothèque <b>Hugging Face Transformers</b>, l'une des sources recommandées par le cahier des charges. Sa documentation est riche (guides, tutoriels, référence d'API), ouverte (licence Apache 2.0) et techniquement exigeante, ce qui en fait un bon terrain d'essai pour un pipeline RAG.</p>
+<p>Le cahier des charges du projet 3 fixe cinq fonctionnalités, toutes réalisées :</p>
+<table>
+  <tr><th>Exigence</th><th>Réalisation dans SupportBot</th></tr>
+  <tr><td>Répondre aux questions techniques courantes</td><td>Corpus de $n_files pages de la documentation Transformers v4.46.3 ($n_chunks passages)</td></tr>
+  <tr><td>Recherche multi-passages avec re-ranking</td><td>Recherche hybride dense (FAISS) + lexicale (BM25), fusion RRF, re-ranking par cross-encoder</td></tr>
+  <tr><td>Signaler les réponses incertaines (score de confiance)</td><td>Probabilité du re-ranker et vérification de l'ancrage de chaque phrase ; badge haut / moyen / faible</td></tr>
+  <tr><td>Proposer l'escalade vers un humain</td><td>Bouton d'escalade et formulaire de ticket, automatique quand la confiance est faible</td></tr>
+  <tr><td>Interface de support avec historique</td><td>Application Streamlit : conversation, sources, retours utilisateur, page de suivi</td></tr>
+</table>
+
+<h2>2. Corpus et prétraitement</h2>
+<h3>2.1 Source</h3>
+<p>Les fichiers Markdown de la documentation anglaise sont téléchargés depuis le dépôt GitHub officiel, figés sur la version <code>v4.46.3</code> pour garantir la reproductibilité (clone partiel, <code>scripts/download_docs.py</code>). Le dossier <code>model_doc/</code> contient environ 300 pages presque identiques décrivant chaque architecture ; seules dix pages de modèles populaires (BERT, GPT-2, Llama, T5…) sont conservées pour éviter de noyer la recherche sous des quasi-doublons. Les pages internes (<code>internal/</code>) sont exclues.</p>
+<h3>2.2 Nettoyage</h3>
+<p>La documentation utilise une syntaxe propre au générateur de Hugging Face, proche du MDX. Le module <code>ingest.py</code> la nettoie avant le découpage :</p>
+<ul>
+  <li>suppression des en-têtes de licence et des commentaires HTML ;</li>
+  <li>suppression des variantes TensorFlow et JAX (<code>&lt;tf&gt;</code>, <code>&lt;jax&gt;</code>) pour ne garder que PyTorch, ce qui évite des passages redondants ;</li>
+  <li>conversion des encadrés <code>&lt;Tip&gt;</code> en « Note : », suppression des balises de mise en page, des images et des directives <code>[[autodoc]]</code> ;</li>
+  <li>les blocs de code sont conservés intacts (ils contiennent des jetons comme <code>&lt;mask&gt;</code> qu'il ne faut pas confondre avec des balises).</li>
+</ul>
+<h3>2.3 Découpage (chunking)</h3>
+<p>Chaque page est d'abord divisée selon ses titres (#, ##, ###), en ignorant les « titres » situés dans les blocs de code. Chaque section est ensuite découpée en passages d'au plus <b>260 mots</b> (environ 350 jetons, sous la limite de 512 jetons du modèle d'embeddings), en respectant les paragraphes et en ne coupant jamais un bloc de code au milieu ; un bloc trop long est scindé sur des fins de ligne et chaque morceau reste un bloc de code valide. Le dernier paragraphe d'un passage est répété au début du suivant lorsqu'il est court (chevauchement de 40 mots au plus). Chaque passage garde son titre de page et le chemin de ses titres (par exemple « GPU inference › bitsandbytes › 4-bit »), utilisés pour l'indexation et l'affichage des sources.</p>
+<div class="kpis">
+  <div class="kpi"><b>$n_files</b><span>pages retenues</span></div>
+  <div class="kpi"><b>$n_chunks</b><span>passages</span></div>
+  <div class="kpi"><b>$avg_words</b><span>mots par passage en moyenne</span></div>
+  <div class="kpi"><b>$n_words</b><span>mots au total</span></div>
+</div>
+
+<h2>3. Architecture logicielle</h2>
+<p>Le système se divise en une partie hors ligne (construction de l'index, une seule fois) et une partie en ligne (traitement de chaque question). La figure 1 résume le flux.</p>
+<figure>
+$architecture_svg
+<div class="caption">Figure 1. Architecture de SupportBot : construction de l'index (haut) et traitement d'une question (bas).</div>
+</figure>
+<p>Le code est organisé en modules indépendants dans <code>src/supportbot/</code> :</p>
+<table>
+  <tr><th>Module</th><th>Rôle</th></tr>
+  <tr><td><code>config.py</code></td><td>Lecture de <code>config.yaml</code> (tous les paramètres sont centralisés)</td></tr>
+  <tr><td><code>ingest.py</code></td><td>Sélection des pages, nettoyage, découpage par sections</td></tr>
+  <tr><td><code>index.py</code></td><td>Calcul des embeddings, index FAISS et index BM25</td></tr>
+  <tr><td><code>models.py</code></td><td>Chargement unique (mis en cache) de l'encodeur et du re-ranker</td></tr>
+  <tr><td><code>retriever.py</code></td><td>Recherches dense et BM25, fusion RRF, re-ranking ; chaque étape peut être désactivée pour l'étude d'ablation</td></tr>
+  <tr><td><code>llm.py</code></td><td>Prompt et générateurs interchangeables (modèle local, Claude, Ollama, extractif)</td></tr>
+  <tr><td><code>attribution.py</code></td><td>Attribution des citations et vérification de l'ancrage des phrases</td></tr>
+  <tr><td><code>pipeline.py</code></td><td>Orchestration : recherche, confiance, génération, décision d'escalade</td></tr>
+  <tr><td><code>logger.py</code></td><td>Journal SQLite des requêtes, tickets d'escalade, statistiques</td></tr>
+  <tr><td><code>webapp.py</code>, <code>app.py</code>, <code>app_pages/</code></td><td>Interface Streamlit (chat et page de suivi)</td></tr>
+</table>
+<p>Les scripts <code>scripts/build_index.py</code>, <code>ask.py</code> (chat en ligne de commande) et <code>evaluate.py</code> exposent ces modules en ligne de commande.</p>
+
+<h2>4. Pipeline de recherche (retrieval)</h2>
+<h3>4.1 Embeddings et index dense</h3>
+<p>Les passages sont encodés avec <b>BAAI/bge-small-en-v1.5</b> (vecteurs de dimension 384). Ce modèle se classe bien sur le benchmark MTEB pour la recherche tout en restant léger (33 M de paramètres), ce qui permet d'encoder tout le corpus en environ $index_seconds secondes sur une RTX 3050. Le texte encodé est « titre › section » suivi du passage, et les questions reçoivent le préfixe d'instruction recommandé par les auteurs du modèle. Les vecteurs normalisés sont stockés dans un index <b>FAISS</b> <code>IndexFlatIP</code> (produit scalaire = similarité cosinus). Avec 1 351 vecteurs, une recherche exacte prend quelques millisecondes : un index approximatif (IVF, HNSW) n'apporterait rien à cette échelle.</p>
+<h3>4.2 Recherche lexicale BM25</h3>
+<p>Les questions de support contiennent souvent des identifiants exacts (<code>gradient_accumulation_steps</code>, <code>gguf_file</code>, <code>HF_HUB_OFFLINE</code>) que les embeddings capturent mal. Un index <b>BM25</b> (<code>rank-bm25</code>) sur les mêmes textes complète donc la recherche dense.</p>
+<h3>4.3 Fusion hybride (RRF)</h3>
+<p>Les 30 meilleurs passages de chaque méthode sont combinés par <i>Reciprocal Rank Fusion</i> : score(d) = Σ 1/(60 + rang). La RRF ne compare que des rangs, ce qui évite de devoir normaliser des scores d'échelles très différentes (cosinus contre BM25). Les 20 premiers candidats passent à l'étape suivante.</p>
+<h3>4.4 Re-ranking par cross-encoder</h3>
+<p>Un cross-encoder (<b>cross-encoder/ms-marco-MiniLM-L-6-v2</b>) lit la question et chaque candidat ensemble et produit un score de pertinence, transformé en probabilité. Il est plus précis qu'un bi-encodeur mais trop coûteux pour tout le corpus, d'où son usage sur 20 candidats seulement (environ 0,1 s sur GPU).</p>
+<p>L'évaluation (section 8) a montré que le re-ranker seul a tendance à promouvoir des passages de tutoriels qui répètent un mot-clé de la question, au détriment de la page de référence. La configuration finale fusionne donc, par une seconde RRF, l'ordre du re-ranker et l'ordre dense sur les mêmes candidats. Les <b>4 meilleurs passages</b> sont transmis au modèle de langage. La probabilité du re-ranker sert par ailleurs de score de confiance (section 6). Un re-ranker plus gros (BAAI/bge-reranker-base) a aussi été testé : il n'améliorait pas la précision, était environ quatre fois plus lent et séparait moins bien les questions hors périmètre.</p>
+<h3>4.5 Questions de suivi</h3>
+<p>Dans une conversation, une question comme « What about sampling instead? » n'est pas compréhensible seule. Lorsqu'une question fait référence au contexte (pronoms comme <i>it</i>, <i>that</i>, <i>them</i>, ou tournures comme « what about », « instead »), la dernière question de l'utilisateur lui est ajoutée pour la recherche. Une première version utilisait aussi la longueur de la question comme critère ; les tests de l'interface ont montré qu'une question courte mais autonome (« What is the capital of Australia? ») héritait alors à tort du sujet précédent. Ce critère a été retiré.</p>
+
+<h2>5. Génération de la réponse et citations</h2>
+<h3>5.1 Choix du modèle de langage</h3>
+<p>Le générateur est interchangeable (<code>llm.py</code>) :</p>
+<ul>
+  <li><b>local (par défaut)</b> : <b>Qwen2.5-1.5B-Instruct</b> en float16 sur le GPU (environ 3 Go de mémoire). Ce modèle suit bien les instructions pour sa taille, tient dans les 6 Go d'une RTX 3050 avec l'encodeur et le re-ranker, et fonctionne sans clé d'API ni connexion ;</li>
+  <li><b>Claude</b> (API Anthropic, modèle <code>claude-opus-5-5</code>) si une clé est configurée ;</li>
+  <li><b>Ollama</b>, pour tout modèle servi localement (par exemple Qwen2.5 3B ou 7B) ;</li>
+  <li><b>extractif</b> : renvoie le meilleur passage sans génération (démonstration sans GPU).</li>
+</ul>
+<p>Le mode <code>auto</code> choisit Claude si une clé est présente, puis Ollama s'il tourne, puis le modèle local. Tous les résultats de ce rapport ont été obtenus avec le modèle local, sans aucun service payant.</p>
+<h3>5.2 Prompt</h3>
+<p>Le prompt système impose de répondre uniquement à partir des passages numérotés fournis, de citer les sources sous la forme [n], de répondre exactement « I'm not sure: the documentation I have doesn't cover this. » si les passages ne contiennent pas la réponse, de viser un débutant (étapes courtes, exemple de code tiré des passages), de rester sous 150 mots et de ne jamais inventer de fonction, d'argument ou d'URL. Un exemple de réponse attendue y est inclus. Comme les petits modèles suivent mieux les instructions proches de la fin du prompt, un rappel des règles est répété après la question. La génération est déterministe (décodage glouton), avec une légère pénalité de répétition. Les deux derniers échanges de la conversation sont transmis pour garder le contexte.</p>
+<h3>5.3 Attribution des citations et vérification de l'ancrage</h3>
+<p>Malgré ces consignes, Qwen2.5-1.5B oubliait presque toujours les citations (0 réponse citée sur 8 lors d'un premier test), alors que ses réponses reprenaient fidèlement les passages. Plutôt que d'ajouter des citations sans vérification, SupportBot effectue une <b>attribution a posteriori</b> (<code>attribution.py</code>) : chaque phrase de la réponse, hors blocs de code, est encodée avec le même modèle que l'index et comparée aux passages fournis. Si la meilleure similarité cosinus atteint <b>0,62</b>, le numéro du passage est ajouté à la fin de la phrase ; sinon, la phrase est comptée comme <b>non étayée</b>.</p>
+<p>Le seuil a été fixé à partir de mesures : les phrases reprises des passages obtenaient des similarités de 0,64 à 0,91, alors que des phrases inventées de contrôle (fonction fictive, option inexistante, phrase hors sujet) obtenaient 0,41 à 0,58. Cette étape a donc deux rôles : produire des citations vérifiables, et fournir un signal peu coûteux de détection d'hallucination, utilisé à la section suivante. Le rapport distingue les citations écrites par le modèle de celles ajoutées par attribution (section 8.3).</p>
+
+<h2>6. Gestion de l'incertitude et escalade</h2>
+<p>La décision combine trois signaux, du moins coûteux au plus coûteux :</p>
+<ol>
+  <li><b>Confiance de la recherche</b> : la meilleure probabilité du re-ranker parmi les 4 passages. En dessous de <b>0,05</b>, la question est jugée hors périmètre : le modèle de langage n'est <i>pas appelé</i> (ce qui supprime tout risque d'hallucination et économise du temps) et l'escalade est proposée.</li>
+  <li><b>Abstention du modèle</b> : si le modèle répond la phrase d'abstention, la réponse est marquée « non fiable » et l'escalade est proposée.</li>
+  <li><b>Ancrage de la réponse</b> : si au moins deux tiers des phrases sont non étayées, la réponse est considérée comme non fondée sur la documentation (le modèle a probablement répondu de mémoire) et l'escalade est proposée. Au-delà d'un tiers, une confiance « haute » est ramenée à « moyenne ».</li>
+</ol>
+<p>Le niveau affiché est donc <b>haut</b> (confiance ≥ 0,90 et réponse bien étayée), <b>moyen</b> (« vérifiez les sources ») ou <b>faible</b> (escalade suggérée). Les seuils 0,05 et 0,90 ont été calibrés sur le jeu d'évaluation (figure 3) : toutes les questions du périmètre obtiennent au moins $min_in_scope, et toutes les questions hors périmètre sauf une au plus $max_oos_excl.</p>
+<p>L'escalade crée un <b>ticket</b> (identifiant, question, réponse du bot, contact facultatif, note de l'utilisateur, statut « open ») enregistré dans <code>logs/escalations.jsonl</code>, que l'équipe de support peut traiter. Un bouton « Still need help? » permet aussi d'escalader une réponse jugée fiable par le système.</p>
+
+<h2>7. Interface et journalisation</h2>
+<p>L'interface est une application <b>Streamlit</b> à deux pages :</p>
+<ul>
+  <li><b>Support chat</b> : conversation avec historique, suggestions de questions au démarrage, réponse affichée au fil de la génération (<i>streaming</i>) puis remplacée par sa version finale citée, badge de confiance coloré, avertissement si des phrases ne sont pas étayées, panneau des sources (liens vers la documentation officielle et score de pertinence), boutons de retour (pouce haut ou bas), bouton et formulaire d'escalade. Une option affiche les détails de la recherche (extraits des passages, temps de recherche et de génération).</li>
+  <li><b>Monitoring</b> : nombre de requêtes, taux de réponses incertaines et d'escalade, latence médiane, répartition par niveau de confiance, tableau des dernières requêtes et des tickets ouverts.</li>
+</ul>
+$screenshots
+<p>Chaque requête est journalisée dans une base <b>SQLite</b> (<code>logs/interactions.db</code>) : horodatage, session, question, requête effectivement recherchée, réponse, niveau et score de confiance, escalade, passages et scores, modèle utilisé, temps de recherche et de génération, retour de l'utilisateur. Ce journal alimente la page de suivi et permettrait d'identifier les questions fréquentes non couvertes par la documentation.</p>
+<p>L'application a été testée de bout en bout sans navigateur grâce à l'API d'agent de Streamlit : question dans le périmètre, question de suivi, question hors périmètre, retour utilisateur, création d'un ticket et affichage de la page de suivi. Ce test a révélé le défaut de contextualisation décrit en 4.5, corrigé ensuite.</p>
+
+<h2 class="pb">8. Évaluation expérimentale</h2>
+<h3>8.1 Protocole</h3>
+<p>Le jeu de test (<code>eval/questions.jsonl</code>) contient <b>$n_questions questions</b> en quatre catégories :</p>
+<table>
+  <tr><th>Catégorie</th><th class="num">Nombre</th><th>Comportement attendu</th></tr>
+  <tr><td>Questions courantes (answerable)</td><td class="num">$n_answerable</td><td>Réponse correcte, citant la bonne page</td></tr>
+  <tr><td>Questions de suivi (follow_up)</td><td class="num">$n_follow</td><td>Réponse correcte malgré une question dépendante du contexte</td></tr>
+  <tr><td>Questions ambiguës</td><td class="num">$n_ambiguous</td><td>Pas de réponse affirmée sans contexte ; confiance réduite ou escalade</td></tr>
+  <tr><td>Hors périmètre</td><td class="num">$n_oos</td><td>Refus et escalade (météo, CSS, SQL, Kubernetes…)</td></tr>
+</table>
+<p>Pour chaque question du périmètre, les pages de documentation qui contiennent la réponse ont été notées <i>avant</i> toute expérience (étiquettes « strictes »), ainsi qu'un mot-clé que la réponse doit contenir (par exemple <code>gguf_file</code>). L'examen des résultats a montré que ces étiquettes étaient trop étroites : plusieurs pages répondent souvent à la même question (par exemple, le chargement en 4 bits est expliqué à la fois dans le guide d'inférence GPU et dans le guide PEFT). Suivant la méthode de <i>pooling</i> utilisée dans les campagnes TREC, le premier résultat de chaque configuration a été examiné manuellement et les pages réellement pertinentes ont été ajoutées (étiquettes « jugées »). Les deux mesures sont rapportées.</p>
+<p>Mesures : <b>Hit@k</b> (la bonne page est parmi les k premiers passages), <b>MRR@10</b> (moyenne de l'inverse du rang de la première bonne page), taux de réponse, taux d'abstention, présence du mot-clé attendu, exactitude des citations et latence.</p>
+
+<h3>8.2 Recherche : étude d'ablation</h3>
+$retrieval_table
+<figure>
+<img src="../eval/results/retrieval_ablation.png" style="width:88%">
+<div class="caption">Figure 2. Qualité de la recherche selon la configuration (32 questions du périmètre).</div>
+</figure>
+<p>$retrieval_comment</p>
+
+<h3>8.3 Calibration de la confiance</h3>
+<figure>
+<img src="../eval/results/confidence_by_category.png" style="width:88%">
+<div class="caption">Figure 3. Score de confiance (meilleure probabilité du re-ranker, échelle logarithmique) par catégorie de question.</div>
+</figure>
+$threshold_table
+<p>$calibration_comment</p>
+
+<h3>8.4 Résultats de bout en bout</h3>
+<div class="kpis">
+  <div class="kpi"><b>$e2e_answer_rate</b><span>questions du périmètre traitées sans escalade</span></div>
+  <div class="kpi"><b>$e2e_keyword</b><span>réponses contenant l'élément clé attendu</span></div>
+  <div class="kpi"><b>$e2e_citation</b><span>réponses citant une page pertinente</span></div>
+  <div class="kpi"><b>$e2e_oos</b><span>questions hors périmètre refusées</span></div>
+</div>
+$e2e_table
+<p>$e2e_comment</p>
+
+<h3>8.5 Analyse des échecs</h3>
+$failure_list
+
+<h2 class="pb">9. Exemples de conversations</h2>
+<p>Les exemples ci-dessous sont des sorties réelles du système lors de l'évaluation (modèle local Qwen2.5-1.5B-Instruct), reproduites sans retouche.</p>
+$dialogs
+
+<h2>10. Analyse critique et pistes d'amélioration</h2>
+<h3>Limites</h3>
+<ul>
+  <li><b>Taille du modèle de langage.</b> Un modèle de 1,5 milliard de paramètres reformule parfois approximativement, ajoute des phrases génériques non étayées et oublie les citations. La recherche fait l'essentiel du travail ; l'attribution a posteriori compense l'absence de citations mais ne garantit pas qu'une phrase proche d'un passage soit exactement correcte.</li>
+  <li><b>Confiance = pertinence, pas exactitude.</b> Le score du re-ranker mesure si un passage traite du sujet de la question. C'est un excellent signal pour détecter les questions hors périmètre, mais une réponse peut être incorrecte avec une confiance élevée.</li>
+  <li><b>Questions ambiguës.</b> Une question vague comme « How do I make it faster? » trouve des passages pertinents (la documentation parle beaucoup de vitesse) et reçoit une réponse au lieu d'une demande de précision.</li>
+  <li><b>Questions frontières.</b> La question sur Kubernetes, prévue hors périmètre, est en partie couverte par la documentation (entraînement distribué sur Kubernetes) ; le système la traite comme pertinente. C'est discutable plutôt que faux.</li>
+  <li><b>Évaluation de taille modeste.</b> 47 questions écrites et jugées par une seule personne : les pourcentages ont une incertitude de plusieurs points, et les étiquettes jugées peuvent comporter un biais.</li>
+  <li><b>Latence de génération.</b> Sur la RTX 3050 du portable, la génération atteint environ 7,5 jetons par seconde : le GPU reste peu utilisé et le coût est dominé par la boucle de génération pas à pas de Python sous Windows (compilation <code>torch.compile</code> indisponible sur cette plateforme). Une réponse complète prend donc une vingtaine de secondes ; l'affichage progressif (<i>streaming</i>) fait apparaître les premiers mots en environ une seconde. Un serveur d'inférence optimisé (Ollama/llama.cpp, vLLM) réduirait fortement ce temps.</li>
+  <li><b>Corpus figé.</b> Une seule version de la documentation ; les fonctionnalités plus récentes ne sont pas couvertes.</li>
+</ul>
+<h3>Pistes d'amélioration</h3>
+<ul>
+  <li>Utiliser un modèle plus grand (Qwen2.5-7B via Ollama, ou Claude), déjà pris en charge par la configuration.</li>
+  <li>Détecter les questions ambiguës (requête courte, passages issus de pages très différentes) et demander une précision plutôt que répondre.</li>
+  <li>Vérifier l'exactitude des réponses par un modèle d'inférence textuelle (NLI) entre chaque phrase et son passage, plutôt qu'une simple similarité.</li>
+  <li>Ajouter des tickets réels (issues GitHub de Transformers) au corpus pour couvrir les erreurs fréquentes.</li>
+  <li>Affiner l'encodeur ou le re-ranker sur des paires question/passage du domaine.</li>
+  <li>Réécriture des questions de suivi par le modèle de langage plutôt que par une règle.</li>
+  <li>Servir le modèle avec un moteur d'inférence optimisé (llama.cpp via Ollama, quantification 4 bits) pour diviser la latence.</li>
+</ul>
+
+<h2>11. Conclusion</h2>
+<p>SupportBot remplit le cahier des charges du projet 3 : il répond aux questions courantes sur la bibliothèque Transformers à partir de sa documentation officielle, cite ses sources, signale son incertitude et propose l'escalade vers un humain, dans une interface de support avec historique et journalisation. L'évaluation montre une recherche fiable ($final_hit4 de Hit@$final_k pour la configuration finale) et une séparation très nette entre questions du périmètre et questions hors sujet, ce qui permet de refuser les secondes avant même d'appeler le modèle de langage. Les expériences ont aussi guidé la conception : fusion du re-ranker avec la recherche dense, attribution a posteriori des citations, vérification de l'ancrage et correction de la gestion des questions de suivi. Le tout fonctionne entièrement en local sur un ordinateur portable équipé d'un GPU de 6 Go.</p>
+
+<h2 class="pb">Annexe : installation et exécution</h2>
+<pre>git clone $repo_url supportbot
+cd supportbot
+py -3.12 -m venv .venv
+.venv\Scripts\activate
+pip install torch --index-url https://download.pytorch.org/whl/cu124
+pip install -r requirements.txt
+
+python scripts/build_index.py          # télécharge la documentation et construit les index
+streamlit run app.py                   # interface web
+python scripts/ask.py "How do I load a model in 4-bit?"   # ligne de commande
+python scripts/evaluate.py --llm       # évaluation complète</pre>
+<p>Principaux paramètres (<code>config.yaml</code>) :</p>
+<pre>$config_excerpt</pre>
+<p>Environnement de test : Windows 11, Python 3.12, PyTorch $torch_version (CUDA), transformers $transformers_version, sentence-transformers $st_version, FAISS $faiss_version, Streamlit $streamlit_version, GPU NVIDIA GeForce RTX 3050 Laptop (6 Go).</p>
+
+</body>
+</html>

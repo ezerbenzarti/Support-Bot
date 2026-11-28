@@ -1,0 +1,1612 @@
+{
+  "retrieval": {
+    "dense": {
+      "latency_ms": 29.342850000830367,
+      "n": 32,
+      "top1": {
+        "a01": "installation.md#1",
+        "a02": "installation.md#5",
+        "a03": "installation.md#4",
+        "a04": "installation.md#2",
+        "a05": "quicktour.md#3",
+        "a06": "autoclass_tutorial.md#1",
+        "a07": "pad_truncation.md#3",
+        "a08": "training.md#8",
+        "a09": "model_sharing.md#0",
+        "a10": "perf_infer_gpu_one.md#8",
+        "a11": "perf_train_gpu_one.md#4",
+        "a12": "perf_train_gpu_one.md#5",
+        "a13": "perf_train_gpu_one.md#6",
+        "a14": "generation_strategies.md#9",
+        "a15": "chat_templating.md#27",
+        "a16": "main_classes/onnx.md#0",
+        "a17": "peft.md#5",
+        "a18": "perf_torch_compile.md#0",
+        "a19": "perf_infer_gpu_one.md#2",
+        "a20": "quicktour.md#10",
+        "a21": "gguf.md#4",
+        "a22": "llm_optims.md#3",
+        "a23": "generation_strategies.md#5",
+        "a24": "llm_tutorial.md#5",
+        "a25": "troubleshooting.md#2",
+        "a26": "perf_infer_gpu_one.md#8",
+        "a27": "tasks/sequence_classification.md#5",
+        "a28": "custom_models.md#1",
+        "a29": "deepspeed.md#34",
+        "a30": "run_scripts.md#5",
+        "f01": "training.md#8",
+        "f02": "generation_strategies.md#9"
+      },
+      "strict": {
+        "hit@1": 0.96875,
+        "hit@4": 1,
+        "mrr@10": 0.984375
+      },
+      "judged": {
+        "hit@1": 1,
+        "hit@4": 1,
+        "mrr@10": 1.0
+      }
+    },
+    "bm25": {
+      "latency_ms": 8.078099999693222,
+      "n": 32,
+      "top1": {
+        "a01": "pr_checks.md#0",
+        "a02": "installation.md#5",
+        "a03": "installation.md#4",
+        "a04": "add_new_model.md#8",
+        "a05": "task_summary.md#10",
+        "a06": "quicktour.md#4",
+        "a07": "tasks/token_classification.md#3",
+        "a08": "community.md#3",
+        "a09": "model_sharing.md#5",
+        "a10": "llm_tutorial_optimization.md#9",
+        "a11": "perf_train_gpu_one.md#4",
+        "a12": "perf_train_gpu_one.md#5",
+        "a13": "deepspeed.md#17",
+        "a14": "generation_strategies.md#14",
+        "a15": "chat_templating.md#0",
+        "a16": "serialization.md#3",
+        "a17": "peft.md#5",
+        "a18": "perf_torch_compile.md#0",
+        "a19": "perf_infer_gpu_one.md#2",
+        "a20": "installation.md#6",
+        "a21": "gguf.md#4",
+        "a22": "llm_optims.md#1",
+        "a23": "chat_templating.md#3",
+        "a24": "chat_templating.md#22",
+        "a25": "conversations.md#4",
+        "a26": "quantization/bitsandbytes.md#4",
+        "a27": "training.md#7",
+        "a28": "custom_models.md#3",
+        "a29": "deepspeed.md#0",
+        "a30": "run_scripts.md#5",
+        "f01": "model_sharing.md#4",
+        "f02": "generation_strategies.md#14"
+      },
+      "strict": {
+        "hit@1": 0.6875,
+        "hit@4": 0.96875,
+        "mrr@10": 0.796875
+      },
+      "judged": {
+        "hit@1": 0.71875,
+        "hit@4": 0.96875,
+        "mrr@10": 0.8273809523809523
+      }
+    },
+    "hybrid": {
+      "latency_ms": 40.042549997451715,
+      "n": 32,
+      "top1": {
+        "a01": "installation.md#1",
+        "a02": "installation.md#5",
+        "a03": "installation.md#4",
+        "a04": "installation.md#2",
+        "a05": "quicktour.md#3",
+        "a06": "tiktoken.md#1",
+        "a07": "tasks/multiple_choice.md#3",
+        "a08": "training.md#5",
+        "a09": "model_sharing.md#0",
+        "a10": "perf_infer_gpu_one.md#8",
+        "a11": "perf_train_gpu_one.md#4",
+        "a12": "perf_train_gpu_one.md#5",
+        "a13": "deepspeed.md#17",
+        "a14": "generation_strategies.md#12",
+        "a15": "chat_templating.md#24",
+        "a16": "serialization.md#7",
+        "a17": "peft.md#5",
+        "a18": "perf_torch_compile.md#0",
+        "a19": "perf_infer_gpu_one.md#2",
+        "a20": "quicktour.md#10",
+        "a21": "gguf.md#4",
+        "a22": "llm_optims.md#1",
+        "a23": "tasks/image_text_to_text.md#2",
+        "a24": "llm_tutorial.md#9",
+        "a25": "troubleshooting.md#2",
+        "a26": "quantization/bitsandbytes.md#4",
+        "a27": "tasks/sequence_classification.md#5",
+        "a28": "custom_models.md#3",
+        "a29": "deepspeed.md#34",
+        "a30": "run_scripts.md#5",
+        "f01": "model_sharing.md#4",
+        "f02": "generation_strategies.md#13"
+      },
+      "strict": {
+        "hit@1": 0.84375,
+        "hit@4": 1,
+        "mrr@10": 0.9036458333333334
+      },
+      "judged": {
+        "hit@1": 0.875,
+        "hit@4": 1,
+        "mrr@10": 0.9192708333333334
+      }
+    },
+    "hybrid+rerank": {
+      "latency_ms": 168.6745500046527,
+      "n": 32,
+      "top1": {
+        "a01": "installation.md#1",
+        "a02": "installation.md#5",
+        "a03": "installation.md#4",
+        "a04": "installation.md#2",
+        "a05": "quicktour.md#3",
+        "a06": "autoclass_tutorial.md#1",
+        "a07": "tasks/token_classification.md#3",
+        "a08": "training.md#8",
+        "a09": "model_sharing.md#0",
+        "a10": "peft.md#4",
+        "a11": "perf_train_gpu_one.md#4",
+        "a12": "deepspeed.md#14",
+        "a13": "run_scripts.md#3",
+        "a14": "generation_strategies.md#14",
+        "a15": "chat_templating.md#21",
+        "a16": "serialization.md#7",
+        "a17": "peft.md#3",
+        "a18": "perf_torch_compile.md#0",
+        "a19": "perf_infer_gpu_one.md#2",
+        "a20": "tflite.md#1",
+        "a21": "gguf.md#4",
+        "a22": "llm_optims.md#1",
+        "a23": "generation_strategies.md#5",
+        "a24": "llm_tutorial.md#5",
+        "a25": "troubleshooting.md#2",
+        "a26": "quantization/bitsandbytes.md#4",
+        "a27": "tasks/multiple_choice.md#4",
+        "a28": "custom_models.md#3",
+        "a29": "main_classes/deepspeed.md#0",
+        "a30": "run_scripts.md#5",
+        "f01": "model_sharing.md#4",
+        "f02": "generation_strategies.md#13"
+      },
+      "strict": {
+        "hit@1": 0.78125,
+        "hit@4": 0.96875,
+        "mrr@10": 0.875
+      },
+      "judged": {
+        "hit@1": 0.90625,
+        "hit@4": 1,
+        "mrr@10": 0.9453125
+      }
+    },
+    "final": {
+      "latency_ms": 167.20640000130516,
+      "n": 32,
+      "top1": {
+        "a01": "installation.md#1",
+        "a02": "installation.md#5",
+        "a03": "installation.md#4",
+        "a04": "installation.md#2",
+        "a05": "quicktour.md#3",
+        "a06": "autoclass_tutorial.md#1",
+        "a07": "preprocessing.md#3",
+        "a08": "training.md#8",
+        "a09": "model_sharing.md#0",
+        "a10": "perf_infer_gpu_one.md#8",
+        "a11": "perf_train_gpu_one.md#4",
+        "a12": "deepspeed.md#14",
+        "a13": "run_scripts.md#3",
+        "a14": "generation_strategies.md#9",
+        "a15": "chat_templating.md#21",
+        "a16": "serialization.md#7",
+        "a17": "peft.md#3",
+        "a18": "perf_torch_compile.md#0",
+        "a19": "perf_infer_gpu_one.md#2",
+        "a20": "tflite.md#1",
+        "a21": "gguf.md#4",
+        "a22": "llm_optims.md#1",
+        "a23": "generation_strategies.md#5",
+        "a24": "llm_tutorial.md#5",
+        "a25": "troubleshooting.md#2",
+        "a26": "quantization/bitsandbytes.md#4",
+        "a27": "tasks/sequence_classification.md#5",
+        "a28": "custom_models.md#3",
+        "a29": "main_classes/deepspeed.md#0",
+        "a30": "run_scripts.md#5",
+        "f01": "model_sharing.md#4",
+        "f02": "generation_strategies.md#13"
+      },
+      "strict": {
+        "hit@1": 0.875,
+        "hit@4": 1,
+        "mrr@10": 0.9322916666666666
+      },
+      "judged": {
+        "hit@1": 0.9375,
+        "hit@4": 1,
+        "mrr@10": 0.9635416666666666
+      }
+    }
+  },
+  "calibration": {
+    "top_prob": {
+      "a01": 0.9998437468610588,
+      "a02": 0.9888270381296762,
+      "a03": 0.9986137909104502,
+      "a04": 0.9997030825417743,
+      "a05": 0.9995636109190362,
+      "a06": 0.9928486435460121,
+      "a07": 0.9968521733477488,
+      "a08": 0.9996055706635107,
+      "a09": 0.9998537247335412,
+      "a10": 0.9987248371651809,
+      "a11": 0.999631918292373,
+      "a12": 0.9977197996946703,
+      "a13": 0.9995729948680264,
+      "a14": 0.9955074928230376,
+      "a15": 0.9994751820922522,
+      "a16": 0.999943930538565,
+      "a17": 0.9997103317007369,
+      "a18": 0.9998145043733401,
+      "a19": 0.9989155949295295,
+      "a20": 0.9991454276818017,
+      "a21": 0.9998251865102552,
+      "a22": 0.9977303996169521,
+      "a23": 0.9757035411581869,
+      "a24": 0.9965957394964708,
+      "a25": 0.9991742650192473,
+      "a26": 0.9983297713986071,
+      "a27": 0.9998780205087003,
+      "a28": 0.9997379960957543,
+      "a29": 0.9994722293930255,
+      "a30": 0.9996862956297756,
+      "f01": 0.9993956780855594,
+      "f02": 0.9914585368336575,
+      "m01": 0.012347911405254725,
+      "m02": 0.23746552576485339,
+      "m03": 0.8012447933392108,
+      "m04": 0.8438014513841956,
+      "m05": 0.9227409048445466,
+      "o01": 1.806278973149284e-05,
+      "o02": 4.927548657809724e-05,
+      "o03": 8.698129375707827e-05,
+      "o04": 0.00029159015435442756,
+      "o05": 0.0012664836143294503,
+      "o06": 0.7248349699225473,
+      "o07": 4.009625712473205e-05,
+      "o08": 1.6259633428456386e-05,
+      "o09": 0.0029068953142976518,
+      "o10": 1.7757845352226353e-05
+    },
+    "by_category": {
+      "answerable": [
+        0.9757035411581869,
+        0.9888270381296762,
+        0.9928486435460121,
+        0.9955074928230376,
+        0.9965957394964708,
+        0.9968521733477488,
+        0.9977197996946703,
+        0.9977303996169521,
+        0.9983297713986071,
+        0.9986137909104502,
+        0.9987248371651809,
+        0.9989155949295295,
+        0.9991454276818017,
+        0.9991742650192473,
+        0.9994722293930255,
+        0.9994751820922522,
+        0.9995636109190362,
+        0.9995729948680264,
+        0.9996055706635107,
+        0.999631918292373,
+        0.9996862956297756,
+        0.9997030825417743,
+        0.9997103317007369,
+        0.9997379960957543,
+        0.9998145043733401,
+        0.9998251865102552,
+        0.9998437468610588,
+        0.9998537247335412,
+        0.9998780205087003,
+        0.999943930538565
+      ],
+      "follow_up": [
+        0.9914585368336575,
+        0.9993956780855594
+      ],
+      "ambiguous": [
+        0.012347911405254725,
+        0.23746552576485339,
+        0.8012447933392108,
+        0.8438014513841956,
+        0.9227409048445466
+      ],
+      "out_of_scope": [
+        1.6259633428456386e-05,
+        1.7757845352226353e-05,
+        1.806278973149284e-05,
+        4.009625712473205e-05,
+        4.927548657809724e-05,
+        8.698129375707827e-05,
+        0.00029159015435442756,
+        0.0012664836143294503,
+        0.0029068953142976518,
+        0.7248349699225473
+      ]
+    },
+    "sweep": [
+      {
+        "threshold": 0.01,
+        "in_scope_answered": 1,
+        "out_of_scope_rejected": 0.9
+      },
+      {
+        "threshold": 0.02,
+        "in_scope_answered": 1,
+        "out_of_scope_rejected": 0.9
+      },
+      {
+        "threshold": 0.03,
+        "in_scope_answered": 1,
+        "out_of_scope_rejected": 0.9
+      },
+      {
+        "threshold": 0.05,
+        "in_scope_answered": 1,
+        "out_of_scope_rejected": 0.9
+      },
+      {
+        "threshold": 0.08,
+        "in_scope_answered": 1,
+        "out_of_scope_rejected": 0.9
+      },
+      {
+        "threshold": 0.1,
+        "in_scope_answered": 1,
+        "out_of_scope_rejected": 0.9
+      },
+      {
+        "threshold": 0.15,
+        "in_scope_answered": 1,
+        "out_of_scope_rejected": 0.9
+      },
+      {
+        "threshold": 0.2,
+        "in_scope_answered": 1,
+        "out_of_scope_rejected": 0.9
+      },
+      {
+        "threshold": 0.3,
+        "in_scope_answered": 1,
+        "out_of_scope_rejected": 0.9
+      },
+      {
+        "threshold": 0.5,
+        "in_scope_answered": 1,
+        "out_of_scope_rejected": 0.9
+      }
+    ]
+  },
+  "end_to_end": {
+    "summary": {
+      "in_scope_answer_rate": 0.969,
+      "in_scope_keyword_accuracy": 0.903,
+      "in_scope_correct_citation_rate": 1,
+      "in_scope_model_cited_rate": 0.065,
+      "in_scope_unsupported_sentence_share": 0.101,
+      "ambiguous_escalation_rate": 0.8,
+      "out_of_scope_rejection_rate": 0.9,
+      "overall_uncertain_rate": 0.298,
+      "median_retrieval_ms": 176,
+      "median_generation_ms": 25267,
+      "backend": "hf:Qwen/Qwen2.5-1.5B-Instruct"
+    },
+    "rows": [
+      {
+        "id": "a01",
+        "category": "answerable",
+        "question": "How do I install Transformers with pip?",
+        "answer": "To install Transformers with pip, follow these steps [1]:\n\n1. Create a virtual environment:\n   ```bash\n   python -m venv .env\n   ```\n\n2. Activate the virtual environment:\n   - On Linux/MacOS:\n     ```bash\n     source .env/bin/activate\n     ```\n   - On Windows:\n     ```bash\n     .env/Scripts/activate\n     ```\n\n3. Install Transformers with pip:\n   ```bash\n   pip install transformers\n   ```\n\n4. Check if Transformers is installed correctly [1]:\n   ```bash\n   python -c \"from transformers import pipeline; print(pipeline('sentiment-analysis')('we love you'))\"\n   ```\n\n5. Print out the label and score:\n   ```bash\n   [{'label': 'POSITIVE', 'score': 0.9998704791069031}]\n   ```\n\nThis completes the installation process.",
+        "level": "medium",
+        "confidence": 1.0,
+        "escalate": false,
+        "cited": [
+          1
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 4,
+        "unsupported": 2,
+        "sources": [
+          "installation.md#1",
+          "run_scripts.md#1",
+          "installation.md#3",
+          "quicktour.md#0"
+        ],
+        "retrieval_ms": 165,
+        "generation_ms": 33309
+      },
+      {
+        "id": "a02",
+        "category": "answerable",
+        "question": "How can I run Transformers offline without internet access?",
+        "answer": "To run Transformers offline without internet access, you can follow these steps [1]:\n\n1. Set the environment variables `HF_HUB_OFFLINE=1` and `HF_DATASETS_OFFLINE=1` before running your script [1]. This will allow you to use locally cached files instead of downloading them from the Hub [2].\n\n2. Alternatively, you can download the necessary files ahead of time using the `hf_hub_download` function from the `huggingface_hub` library [2]. This will allow you to use the files locally even when connected to the internet [2].\n\n3. Once the files are downloaded and locally cached, you can use the `from_pretrained` method to load the model and tokenizer without attempting to download them from the Hub [2].\n\n4. If you encounter a connection error due to firewall restrictions, you can try running Transformers in offline mode by setting the environment variables `HF_HUB_OFFLINE=1` and `HF_DATASETS_OFFLINE=1` [1].\n\nRemember to replace `\"meta-llama/Meta-Llama-3-8B-Instruct\"` with the actual model name or path you want to use [4].",
+        "level": "high",
+        "confidence": 0.989,
+        "escalate": false,
+        "cited": [
+          1,
+          2,
+          4
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 8,
+        "unsupported": 0,
+        "sources": [
+          "installation.md#5",
+          "installation.md#6",
+          "troubleshooting.md#1",
+          "conversations.md#2"
+        ],
+        "retrieval_ms": 217,
+        "generation_ms": 29904
+      },
+      {
+        "id": "a03",
+        "category": "answerable",
+        "question": "Where are downloaded models cached and how do I change the cache directory?",
+        "answer": "The downloaded models are cached at `~/.cache/huggingface/hub` [1]. This is the default directory given by the shell environment variable `TRANSFORMERS_CACHE` [1]. On Windows, the default directory is given by `C:\\Users\\username\\.cache\\huggingface\\hub` [1]. You can change the shell environment variables shown below - in order of priority - to specify a different cache directory [1]:\n\n1. Shell environment variable (default): `HUGGINGFACE_HUB_CACHE` or `TRANSFORMERS_CACHE` [1].\n2. Shell environment variable: `HF_HOME`.\n3. Shell environment variable: `XDG_CACHE_HOME` + `/huggingface` [1].\n\nTo change the cache directory, you can modify the shell environment variables as described in the documentation [1].",
+        "level": "high",
+        "confidence": 0.999,
+        "escalate": false,
+        "cited": [
+          1
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 7,
+        "unsupported": 0,
+        "sources": [
+          "installation.md#4",
+          "kv_cache.md#5",
+          "kv_cache.md#16",
+          "kv_cache.md#6"
+        ],
+        "retrieval_ms": 187,
+        "generation_ms": 20221
+      },
+      {
+        "id": "a04",
+        "category": "answerable",
+        "question": "How do I install the development version of transformers from source?",
+        "answer": "To install the development version of transformers from source, follow these steps [1]:\n\n1. Clone the repository:\n\n```bash\ngit clone https://github.com/huggingface/transformers.git\n```\n\n2. Navigate to the cloned repository [3]:\n\n```bash\ncd transformers\n```\n\n3. Install the development version with editable install [3]:\n\n```bash\npip install -e .\n```\n\nThis command will link the cloned repository to your Python library paths, allowing you to use the latest development version of transformers [3].\n\n4. Check if transformers has been properly installed [3]:\n\n```bash\npython -c \"from transformers import pipeline; print(pipeline('sentiment-analysis')('we love you'))\"\n```\n\n5. Print out the label and score:\n\n```bash\n[{'label': 'POSITIVE', 'score': 0.9998704791069031}]\n```\n\nRemember to activate your virtual environment before running the commands to ensure that the development version is used [2].",
+        "level": "high",
+        "confidence": 1.0,
+        "escalate": false,
+        "cited": [
+          1,
+          2,
+          3
+        ],
+        "cited_correct": true,
+        "keyword_hit": false,
+        "model_cited": false,
+        "sentences": 7,
+        "unsupported": 1,
+        "sources": [
+          "installation.md#2",
+          "run_scripts.md#1",
+          "installation.md#3",
+          "installation.md#1"
+        ],
+        "retrieval_ms": 192,
+        "generation_ms": 26846
+      },
+      {
+        "id": "a05",
+        "category": "answerable",
+        "question": "How do I use a pipeline for sentiment analysis?",
+        "answer": "To use a pipeline for sentiment analysis, start by creating an instance of the `pipeline` and specify the task you want to use it for [1]. In this guide, you'll use the `pipeline` for sentiment analysis [1]:\n\n```py\n>>> from transformers import pipeline\n\n>>> classifier = pipeline(\"sentiment-analysis\")\n```\n\nNext, you can use the `classifier` on your target text [4]:\n\n```py\n>>> classifier(\"We are very happy to show you the 🤗 Transformers library.\")\n[{'label': 'POSITIVE', 'score': 0.9998}]\n```\n\nIf you have more than one input, pass your inputs as a list to the `classifier` to return a list of dictionaries [1]:\n\n```py\n>>> results = classifier([\"We are very happy to show you the 🤗 Transformers library.\", \"We hope you don't hate it.\"])\n>>> for result in results:\n...     print(f\"label: {result['label']}, with score: {round(result['score'], 4)}\")\nlabel: POSITIVE, with score: 0.9998\nlabel: NEGATIVE, with score: 0.5309\n```\n\nThe `pipeline` can also iterate over an entire dataset for any task you like [3]. For this example, let's choose automatic speech recognition as our task [1]:\n\n```py\n>>> import torch\n>>> from transformers import pipeline\n\n>>> speech_recognizer = pipeline(\"automatic-speech-recognition\", model=\"facebook/wav2vec2-base-960h\")\n```\n\nLoad an audio dataset (see the 🤗 Datasets Quick Start for more details) you'd like to iterate over [1]. For example, load the MInDS",
+        "level": "high",
+        "confidence": 1.0,
+        "escalate": false,
+        "cited": [
+          1,
+          3,
+          4
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 8,
+        "unsupported": 1,
+        "sources": [
+          "quicktour.md#3",
+          "quicktour.md#5",
+          "main_classes/pipelines.md#0",
+          "tasks/sequence_classification.md#8"
+        ],
+        "retrieval_ms": 179,
+        "generation_ms": 44754
+      },
+      {
+        "id": "a06",
+        "category": "answerable",
+        "question": "What does AutoTokenizer do and how do I load one?",
+        "answer": "AutoTokenizer is responsible for converting your input text into a format that can be processed by the model [3]. It splits words into tokens and assigns numerical IDs to them based on the tokenizer's rules [3].\n\nTo load a tokenizer, you can use the following code [1]:\n\n```py\nfrom transformers import AutoTokenizer\n\ntokenizer = AutoTokenizer.from_pretrained(\"your_model_name\")\n```\n\nReplace `\"your_model_name\"` with the name of the model you want to use [4]. This will load the tokenizer with the same tokenization rules as the model was trained with [3].",
+        "level": "high",
+        "confidence": 0.993,
+        "escalate": false,
+        "cited": [
+          1,
+          3,
+          4
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 5,
+        "unsupported": 0,
+        "sources": [
+          "autoclass_tutorial.md#1",
+          "tiktoken.md#1",
+          "quicktour.md#7",
+          "quicktour.md#9"
+        ],
+        "retrieval_ms": 157,
+        "generation_ms": 15092
+      },
+      {
+        "id": "a07",
+        "category": "answerable",
+        "question": "How do I pad and truncate a batch of sentences with the tokenizer?",
+        "answer": "To pad and truncate a batch of sentences with the tokenizer, follow these steps [3]:\n\n1. Import the tokenizer from the Hugging Face library [2].\n2. Define your batch of sentences [1].\n3. Use the `tokenizer` function with the `padding` and `truncation` parameters set appropriately [3]:\n   - For padding to the maximum sequence length in the batch: `tokenizer(batch_sentences, padding=True)` [1]\n   - For truncation to the maximum model input length: `tokenizer(batch_sentences, truncation=True)` [3]\n   - For truncation to a specific length: `tokenizer(batch_sentences, truncation=True, max_length=42)` [3]\n   - For padding to the maximum sequence length in the batch: `tokenizer(batch_sentences, padding=True, truncation=True)` [3]\n   - For padding to a specific length: Not directly supported by the tokenizer function [3].\n\nRemember to adjust the parameters based on your specific needs and the model you're working with.",
+        "level": "high",
+        "confidence": 0.997,
+        "escalate": false,
+        "cited": [
+          1,
+          2,
+          3
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 10,
+        "unsupported": 1,
+        "sources": [
+          "preprocessing.md#3",
+          "tasks/token_classification.md#3",
+          "pad_truncation.md#3",
+          "preprocessing.md#4"
+        ],
+        "retrieval_ms": 175,
+        "generation_ms": 25267
+      },
+      {
+        "id": "a08",
+        "category": "answerable",
+        "question": "How do I fine-tune a pretrained model with the Trainer class?",
+        "answer": "To fine-tune a pretrained model with the Trainer class, follow these steps [1]:\n\n1. Create a `Trainer` object with your model, training arguments, training and test datasets, and evaluation function [1]:\n\n```py\ntrainer = Trainer(\n    model=model,\n    args=training_args,\n    train_dataset=small_train_dataset,\n    eval_dataset=small_eval_dataset,\n    compute_metrics=compute_metrics,\n)\n```\n\n2. Fine-tune your model by calling the `train` method [1]:\n\n```py\ntrainer.train()\n```\n\nThis will train your model using the provided datasets and evaluate its performance on the test set [4].",
+        "level": "high",
+        "confidence": 1.0,
+        "escalate": false,
+        "cited": [
+          1,
+          4
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 4,
+        "unsupported": 0,
+        "sources": [
+          "training.md#8",
+          "training.md#5",
+          "training.md#9",
+          "training.md#1"
+        ],
+        "retrieval_ms": 165,
+        "generation_ms": 16865
+      },
+      {
+        "id": "a09",
+        "category": "answerable",
+        "question": "How do I share my fine-tuned model on the Hugging Face Hub?",
+        "answer": "To share your fine-tuned model on the Hugging Face Hub, follow these steps [1]:\n\n1. First, ensure you have installed all necessary dependencies [4]. You can do this by running:\n   ```bash\n   pip install transformers\n   ```\n\n2. Next, log in to your Hugging Face account if you haven't already [4]:\n   ```python\n   >>> from huggingface_hub import notebook_login\n   >>> notebook_login()\n   ```\n\n3. Once logged in, you can push your model to the Hub using the `push_to_hub` function [3]. Specify your model name:\n   ```python\n   >>> pt_model.push_to_hub(\"my-fine-tuned-model\")\n   ```\n\n4. Alternatively, you can use the `push_to_hub` function to add other files to your model repository, such as a tokenizer [3]:\n   ```python\n   >>> tokenizer.push_to_hub(\"my-fine-tuned-model\")\n   ```\n\n5. To add the TensorFlow version of your fine-tuned PyTorch model [1]:\n   ```python\n   >>> tf_model.push_to_hub(\"my-fine-tuned-model\")\n   ```\n\n6. After pushing your model to the Hub, users can load it using the `from_pretrained` function [3]:\n   ```python\n   >>> from transformers import AutoModel\n   >>> model = AutoModel.from_pretrained(\"your_username/my-fine-tuned-model\")\n   ```\n\n7. Finally, navigate to your Hugging Face profile to view your newly created model repository [4]. Click on the **Files** tab to see all the files you've uploaded.\n\nRemember to restart your runtime after installing dependencies and before sharing your model [4].",
+        "level": "high",
+        "confidence": 1.0,
+        "escalate": false,
+        "cited": [
+          1,
+          3,
+          4
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 11,
+        "unsupported": 2,
+        "sources": [
+          "model_sharing.md#0",
+          "model_sharing.md#2",
+          "model_sharing.md#5",
+          "tasks/document_question_answering.md#1"
+        ],
+        "retrieval_ms": 187,
+        "generation_ms": 42874
+      },
+      {
+        "id": "a10",
+        "category": "answerable",
+        "question": "How can I load a model in 4-bit or 8-bit to save memory?",
+        "answer": "To load a model in 4-bit or 8-bit to save memory, you can use the `load_in_4bit` or `load_in_8bit` parameters respectively [1]. Here's how you can do it:\n\n1. To load a model in 4-bit precision [1]:\n   ```python\n   from transformers import AutoModelForCausalLM\n\n   model_name = \"bigscience/bloom-2b5\"\n   model_4bit = AutoModelForCausalLM.from_pretrained(model_name, device_map=\"auto\", load_in_4bit=True)\n   ```\n\n2. To load a model in 8-bit precision [3]:\n   ```python\n   from transformers import AutoModelForCausalLM, BitsAndBytesConfig\n\n   peft_model_id = \"ybelkada/opt-350m-lora\"\n   model = AutoModelForCausalLM.from_pretrained(peft_model_id, quantization_config=BitsAndBytesConfig(load_in_8bit=True))\n   ```\n\nRemember, these methods are useful for training and inference with large models, as they reduce the amount of memory required by the model [3].",
+        "level": "high",
+        "confidence": 0.999,
+        "escalate": false,
+        "cited": [
+          1,
+          3
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 5,
+        "unsupported": 1,
+        "sources": [
+          "perf_infer_gpu_one.md#8",
+          "peft.md#4",
+          "conversations.md#12",
+          "quantization/bitsandbytes.md#4"
+        ],
+        "retrieval_ms": 179,
+        "generation_ms": 30177
+      },
+      {
+        "id": "a11",
+        "category": "answerable",
+        "question": "How do I use gradient accumulation to train with a larger effective batch size?",
+        "answer": "To use gradient accumulation to train with a larger effective batch size, you can follow these steps [1]:\n\n1. Enable gradient accumulation by adding the `gradient_accumulation_steps` argument to `TrainingArguments` [1].\n\n```py\ntraining_args = TrainingArguments(per_device_train_batch_size=1, gradient_accumulation_steps=4, **default_args)\n```\n\n2. In the above example, your effective batch size becomes 4 [1].\n\n3. Alternatively, use 🤗 Accelerate to gain full control over the training loop [3].\n\n4. While it is advised to max out GPU usage as much as possible, a high number of gradient accumulation steps can result in a more pronounced training slowdown [1]. Consider the following example. Let's say, the `per_device_train_batch_size=4` without gradient accumulation hits the GPU's limit [1]. If you would like to train with batches of size 64, do not set the `per_device_train_batch_size` to 1 and `gradient_accumulation_steps` to 64 [2]. Instead, keep `per_device_train_batch_size=4` and set `gradient_accumulation_steps=16` [1]. This results in the same effective batch size while making better use of the available GPU resources [1].\n\nRemember, gradient checkpointing offers a compromise between these two approaches and saves strategically selected activations throughout the computational graph so only a fraction of the activations need to be re-computed for the gradients [2]. For an in-depth explanation of gradient checkpointing, refer to this great article [2].",
+        "level": "high",
+        "confidence": 1.0,
+        "escalate": false,
+        "cited": [
+          1,
+          2,
+          3
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 11,
+        "unsupported": 0,
+        "sources": [
+          "perf_train_gpu_one.md#4",
+          "perf_train_gpu_one.md#5",
+          "perf_train_gpu_one.md#21",
+          "deepspeed.md#4"
+        ],
+        "retrieval_ms": 176,
+        "generation_ms": 39289
+      },
+      {
+        "id": "a12",
+        "category": "answerable",
+        "question": "What is gradient checkpointing and how do I enable it?",
+        "answer": "Gradient checkpointing is a technique that allows you to save and reuse intermediate activations in a model's computation graph, reducing memory usage [2]. It enables you to overcome memory issues in scenarios where your GPU is out of memory or to increase the batch size for better performance [2].\n\nTo enable gradient checkpointing, you can use the following methods [2]:\n\n1. For a Hugging Face model, set `model.gradient_checkpointing_enable()` or `--gradient_checkpointing` in the [`Trainer`] [1].\n\n2. For a non-Hugging Face model, use the DeepSpeed Activation Checkpointing API [1]. You could also replace the Transformers modeling code and replace `torch.utils.checkpoint` with the DeepSpeed API [1]. This approach is more flexible because you can offload the forward activations to the CPU memory instead of recalculating them [2].\n\nHere is an example of enabling gradient checkpointing in a Hugging Face model [1]:\n\n```python\nfrom transformers import AutoModelForCausalLM, Trainer\n\n# Load the model\nmodel = AutoModelForCausalLM.from_pretrained(\"facebook/opt-1.3b\")\n\n# Enable gradient checkpointing\nmodel.gradient_checkpointing_enable()\n\n# Initialize the Trainer\ntraining_args = TrainingArguments(\n    per_device_train_batch_size=1,\n    gradient_accumulation_steps=4,\n    gradient_checkpointing=True,\n    **default_args,\n)\n\n# Create the Trainer\ntrainer = Trainer(\n    model=model,\n    args=training_args,\n    train_dataset=train_dataset,\n)\n\n# Train the model\ntrainer.train()\n```\n\nThis code sets up the gradient checkpointing and trains the model using the provided training arguments [2].",
+        "level": "high",
+        "confidence": 0.998,
+        "escalate": false,
+        "cited": [
+          1,
+          2
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 9,
+        "unsupported": 0,
+        "sources": [
+          "deepspeed.md#14",
+          "perf_train_gpu_one.md#5",
+          "perf_train_gpu_one.md#21",
+          "perf_train_gpu_one.md#4"
+        ],
+        "retrieval_ms": 180,
+        "generation_ms": 42475
+      },
+      {
+        "id": "a13",
+        "category": "answerable",
+        "question": "How do I use mixed precision fp16 training with Trainer?",
+        "answer": "To use mixed precision fp16 training with the Trainer, follow these steps [4]:\n\n1. Enable mixed precision by setting the `fp16` argument to `True` in your training arguments [2]. This allows the model to run in half-precision format for some operations [3].\n\n```python\ntraining_args = TrainingArguments(fp16=True, **default_args)\n```\n\n2. Optionally, specify the device to use for mixed precision training [1]. For example, if you want to use the XPU device, set `device_map` to `'xpu'` [1].\n\n```python\ntraining_args = TrainingArguments(fp16=True, device_map='xpu', **default_args)\n```\n\n3. Run your training script with the specified arguments [1].\n\nRemember, mixed precision training can improve computational efficiency but may increase GPU memory usage, especially for smaller batch sizes [3].",
+        "level": "high",
+        "confidence": 1.0,
+        "escalate": false,
+        "cited": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 7,
+        "unsupported": 0,
+        "sources": [
+          "run_scripts.md#3",
+          "perf_train_gpu_one.md#8",
+          "perf_train_gpu_one.md#7",
+          "perf_train_gpu_one.md#6"
+        ],
+        "retrieval_ms": 172,
+        "generation_ms": 22020
+      },
+      {
+        "id": "a14",
+        "category": "answerable",
+        "question": "How do I use beam search when generating text?",
+        "answer": "To use beam search when generating text, specify the `num_beams` parameter greater than 1 [1]. For example:\n\n```python\noutputs = model.generate(**inputs, num_beams=5, max_new_tokens=50)\n```\n\nThis will enable beam search decoding, allowing the model to generate multiple hypotheses at each time step and choose the most probable sequence based on the overall probability [2].",
+        "level": "high",
+        "confidence": 0.996,
+        "escalate": false,
+        "cited": [
+          1,
+          2
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 2,
+        "unsupported": 0,
+        "sources": [
+          "generation_strategies.md#9",
+          "generation_strategies.md#12",
+          "generation_strategies.md#14",
+          "generation_strategies.md#13"
+        ],
+        "retrieval_ms": 200,
+        "generation_ms": 10597
+      },
+      {
+        "id": "a15",
+        "category": "answerable",
+        "question": "How do I format a conversation for a chat model with a chat template?",
+        "answer": "To format a conversation for a chat model with a chat template, follow these steps [2]:\n\n1. **Build a List of Messages**: Create a list of dictionaries where each dictionary represents a message in the conversation [1]. Each dictionary should contain two keys: `role` and `content`.\n\n2. **Set the Chat Template**: Use the `tokenizer.chat_template` attribute to set the chat template for your model [2]. This template defines how the model should interpret and respond to different roles (e.g., user, assistant) [4].\n\n3. **Apply the Chat Template**: Use the `tokenizer.apply_chat_template` method to apply the chat template to your list of messages [2]. This method takes several parameters:\n   - `messages`: The list of messages to be processed.\n   - `tokenize`: A boolean indicating whether to tokenize the messages [2].\n   - `add_generation_prompt`: A boolean indicating whether to add a generation prompt [3].\n   - `return_tensors`: The type of tensors to return (e.g., \"pt\" for PyTorch).\n   - `**kwargs`: Additional keyword arguments that can be passed to the tokenizer.\n\n4. **Prepare Input for Model Generation**: Ensure that the input is formatted correctly for the model [2]. This typically involves adding a generation prompt if needed [3].\n\n5. **Generate Responses**: Use the model to generate responses based on the formatted input [3].\n\nHere's an example of how to format a conversation for a chat model with a chat template [2]:\n\n```python\nfrom transformers import AutoModelForCausalLM, AutoTokenizer [3]\n\n# Load the tokenizer and model [2]\ncheckpoint = \"HuggingFaceH4/zephyr-7b-beta\"\ntokenizer = AutoTokenizer.from_pretrained(checkpoint)\nmodel = AutoModelForCausalLM.from_pretrained(checkpoint",
+        "level": "high",
+        "confidence": 0.999,
+        "escalate": false,
+        "cited": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 18,
+        "unsupported": 5,
+        "sources": [
+          "chat_templating.md#21",
+          "chat_templating.md#27",
+          "chat_templating.md#2",
+          "chat_templating.md#19"
+        ],
+        "retrieval_ms": 188,
+        "generation_ms": 45642
+      },
+      {
+        "id": "a16",
+        "category": "answerable",
+        "question": "How do I export a Transformers model to ONNX?",
+        "answer": "To export a Transformers model to ONNX, you can use the `transformers.onnx` package [2]. First, ensure you have the necessary dependencies installed:\n\n```bash\npip install transformers[onnx]\n```\n\nThen, you can export your model using the following command [1]:\n\n```bash\npython -m transformers.onnx --model=model_name_or_path onnx/\n```\n\nReplace `model_name_or_path` with the path to your model checkpoint or the name of the model you want to export [4]. The resulting `model.onnx` file can be used with ONNX Runtime to run the model on various accelerators that support the ONNX standard [4].",
+        "level": "high",
+        "confidence": 1.0,
+        "escalate": false,
+        "cited": [
+          1,
+          2,
+          4
+        ],
+        "cited_correct": true,
+        "keyword_hit": false,
+        "model_cited": false,
+        "sentences": 5,
+        "unsupported": 1,
+        "sources": [
+          "serialization.md#7",
+          "main_classes/onnx.md#0",
+          "serialization.md#4",
+          "serialization.md#6"
+        ],
+        "retrieval_ms": 166,
+        "generation_ms": 17225
+      },
+      {
+        "id": "a17",
+        "category": "answerable",
+        "question": "How do I load and attach a PEFT LoRA adapter to a model?",
+        "answer": "To load and attach a PEFT LoRA adapter to a model, follow these steps [2]:\n\n1. Specify the PEFT model ID [1].\n2. Pass it to the `AutoModelForCausalLM` class [1].\n3. Create a `LoraConfig` object with the target modules and any other desired settings [3].\n4. Use the `add_adapter` method to add the adapter to the model [2].\n5. Optionally, you can save certain modules to be saved during inference by setting `modules_to_save` in the `LoraConfig` [3].\n6. Finally, call `enable_adapters()` to activate the adapter [4].\n\nHere's an example code snippet:\n\n```python\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\nfrom peft import LoraConfig\n\nmodel_id = \"facebook/opt-350m\"\nadapter_model_id = \"ybelkada/opt-350m-lora\"\n\ntokenizer = AutoTokenizer.from_pretrained(model_id)\ntext = \"Hello\"\ninputs = tokenizer(text, return_tensors=\"pt\")\n\nmodel = AutoModelForCausalLM.from_pretrained(model_id)\n\nlora_config = LoraConfig(\n    target_modules=[\"q_proj\", \"k_proj\"],\n    init_lora_weights=False\n)\n\nmodel.add_adapter(lora_config)\nmodel.enable_adapters()\noutput = model.generate(**inputs)\n```",
+        "level": "high",
+        "confidence": 1.0,
+        "escalate": false,
+        "cited": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 8,
+        "unsupported": 1,
+        "sources": [
+          "peft.md#3",
+          "peft.md#5",
+          "peft.md#8",
+          "peft.md#6"
+        ],
+        "retrieval_ms": 167,
+        "generation_ms": 35871
+      },
+      {
+        "id": "a18",
+        "category": "answerable",
+        "question": "How do I speed up inference with torch.compile?",
+        "answer": "To speed up inference with torch.compile, follow these steps [1]:\n\n1. Install any version of `torch` above 2.0 [3].\n2. Import the necessary libraries:\n```python\nfrom transformers import AutoModelForImageClassification\n```\n3. Load your model and move it to the GPU [2]:\n```python\nmodel = AutoModelForImageClassification.from_pretrained('your_model_id').to(\"cuda\")\n```\n4. Compile the model:\n```python\nmodel = torch.compile(model)\n```\nThis will optimize the model for faster inference [3].",
+        "level": "high",
+        "confidence": 1.0,
+        "escalate": false,
+        "cited": [
+          1,
+          2,
+          3
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 4,
+        "unsupported": 0,
+        "sources": [
+          "perf_torch_compile.md#0",
+          "perf_torch_compile.md#1",
+          "perf_torch_compile.md#15",
+          "perf_torch_compile.md#14"
+        ],
+        "retrieval_ms": 181,
+        "generation_ms": 14145
+      },
+      {
+        "id": "a19",
+        "category": "answerable",
+        "question": "How can I enable FlashAttention-2 for a model?",
+        "answer": "To enable FlashAttention-2 for a model, you can pass the argument `attn_implementation=\"flash_attention_2\"` to the `~AutoModelForCausalLM.from_pretrained` method [3]. Here's an example:\n\n```python\nimport torch\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, LlamaForCausalLM\n\nmodel_id = \"tiiuae/falcon-7b\"\ntokenizer = AutoTokenizer.from_pretrained(model_id)\n\nmodel = AutoModelForCausalLM.from_pretrained(\n    model_id,\n    torch_dtype=torch.bfloat16,\n    attn_implementation=\"flash_attention_2\",\n)\n```",
+        "level": "high",
+        "confidence": 0.999,
+        "escalate": false,
+        "cited": [
+          3
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 1,
+        "unsupported": 0,
+        "sources": [
+          "perf_infer_gpu_one.md#2",
+          "perf_infer_gpu_one.md#1",
+          "llm_optims.md#11",
+          "perf_infer_gpu_one.md#5"
+        ],
+        "retrieval_ms": 201,
+        "generation_ms": 17779
+      },
+      {
+        "id": "a20",
+        "category": "answerable",
+        "question": "How do I save a model and tokenizer to a local directory and reload them?",
+        "answer": "To save a model and tokenizer to a local directory and reload them, follow these steps [2]:\n\n1. First, ensure you have saved both the model's weights and tokenizer files in the same directory (`local_path`) [2].\n\n2. To save the model, use the `save_pretrained` method from the `PreTrainedModel` class [2]:\n\n   ```python\n   >>> pt_save_directory = \"./pt_save_pretrained\"\n   >>> tokenizer.save_pretrained(pt_save_directory)  # doctest: +IGNORE_RESULT\n   >>> pt_model.save_pretrained(pt_save_directory)\n   ```\n\n3. To reload the model and tokenizer, use the `from_pretrained` method from the `PreTrainedModel` class [2]:\n\n   ```python\n   >>> pt_model = AutoModelForSequenceClassification.from_pretrained(\"./pt_save_pretrained\")\n   >>> tokenizer = AutoTokenizer.from_pretrained(\"./pt_save_pretrained\")\n   ```\n\nRemember to replace `\"./pt_save_pretrained\"` with the actual path where you want to save your model and tokenizer [2].",
+        "level": "high",
+        "confidence": 0.999,
+        "escalate": false,
+        "cited": [
+          2
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 5,
+        "unsupported": 0,
+        "sources": [
+          "tflite.md#1",
+          "quicktour.md#10",
+          "installation.md#6",
+          "quantization/gptq.md#2"
+        ],
+        "retrieval_ms": 173,
+        "generation_ms": 27803
+      },
+      {
+        "id": "a21",
+        "category": "answerable",
+        "question": "How do I load a GGUF model file in transformers?",
+        "answer": "To load a GGUF model file in transformers, you should specify the `gguf_file` argument to the `from_pretrained` methods of both tokenizers and models [1]. Here is how one would load a tokenizer and a model, which can be loaded from the exact same file [1]:\n\n```py\nfrom transformers import AutoTokenizer, AutoModelForCausalLM\n\nmodel_id = \"TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF\"\nfilename = \"tinyllama-1.1b-chat-v1.0.Q6_K.gguf\"\n\ntokenizer = AutoTokenizer.from_pretrained(model_id, gguf_file=filename)\nmodel = AutoModelForCausalLM.from_pretrained(model_id, gguf_file=filename)\n```\n\nAfter loading the tokenizer and model, you have access to the full, unquantized version of the model in the PyTorch ecosystem, where you can combine it with a plethora of other tools [1].",
+        "level": "high",
+        "confidence": 1.0,
+        "escalate": false,
+        "cited": [
+          1
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 3,
+        "unsupported": 0,
+        "sources": [
+          "gguf.md#4",
+          "gguf.md#1",
+          "gguf.md#0",
+          "troubleshooting.md#3"
+        ],
+        "retrieval_ms": 186,
+        "generation_ms": 26197
+      },
+      {
+        "id": "a22",
+        "category": "answerable",
+        "question": "What is a static KV cache and how do I use it for faster generation?",
+        "answer": "A static KV cache is a way to store the key-value pairs from previous generations to avoid recomputing them each time [1]. It helps in optimizing the generation process by reducing redundant computations [3]. To use a static KV cache, you can set the `past_key_values` argument in the `generate` method of the model [1]. This argument allows you to pass a `StaticCache` object, which retains the cache contents and can be reused for further generation [2]. Here's an example:\n\n```python\nfrom transformers import AutoTokenizer, AutoModelForCausalLM, StaticCache\nimport torch\n\n# Load the model and tokenizer\ntokenizer = AutoTokenizer.from_pretrained(\"google/gemma-2b\")\nmodel = AutoModelForCausalLM.from_pretrained(\"google/gemma-2b\", device_map=\"auto\")\n\n# Set the generation configuration\nmodel.forward = torch.compile(model.forward, mode=\"reduce-overhead\", fullgraph=True)\ninput_text = \"The theory of special relativity states \"\ninput_ids = tokenizer(input_text, return_tensors=\"pt\").to(\"cuda\")\nprompt_length = input_ids.input_ids.shape[1]\nmodel.generation_config.max_new_tokens = 16\n\n# Create a static KV cache\npast_key_values = StaticCache(\n    config=model.config,\n    batch_size=1,\n    max_cache_len=prompt_length + (model.generation_config.max_new_tokens * 2),\n    device=model.device,\n    dtype=model.dtype\n)\n\n# Generate text using the static KV cache\noutputs = model.generate(**input_ids, past_key_values=past_key_values)\nprint(tokenizer.batch_decode(outputs, skip_special_tokens=True))\n```\n\nThis example demonstrates how to create a static KV cache and use it for generating text [1].",
+        "level": "high",
+        "confidence": 0.998,
+        "escalate": false,
+        "cited": [
+          1,
+          2,
+          3
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": true,
+        "sentences": 5,
+        "unsupported": 0,
+        "sources": [
+          "llm_optims.md#1",
+          "llm_optims.md#3",
+          "kv_cache.md#9",
+          "kv_cache.md#1"
+        ],
+        "retrieval_ms": 181,
+        "generation_ms": 45034
+      },
+      {
+        "id": "a23",
+        "category": "answerable",
+        "question": "How do I stream generated tokens as they are produced?",
+        "answer": "To stream generated tokens as they are produced, you can use the `TextStreamer` class [1]. Here's how you can do it:\n\n```python\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, TextStreamer\n\n# Load the model and tokenizer\ntokenizer = AutoTokenizer.from_pretrained(\"openai-gpt\")\nmodel = AutoModelForCausalLM.from_pretrained(\"gpt2\")\n\n# Initialize the TextStreamer\nstreamer = TextStreamer(tokenizer)\n\n# Generate text with streaming\ngenerated_ids = model.generate(**{\"input_ids\": tokenizer.encode(\"Hello, my name is \", return_tensors=\"pt\")}, streamer=streamer)\n\n# Print generated tokens as they are produced\nfor token in generated_ids:\n    print(tokenizer.decode(token))\n```\n\nThis code will print the generated tokens as they are produced, allowing you to see the text being generated in real-time [1].",
+        "level": "high",
+        "confidence": 0.976,
+        "escalate": false,
+        "cited": [
+          1
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 3,
+        "unsupported": 1,
+        "sources": [
+          "generation_strategies.md#5",
+          "tasks/image_text_to_text.md#2",
+          "llm_tutorial.md#5",
+          "kv_cache.md#14"
+        ],
+        "retrieval_ms": 164,
+        "generation_ms": 24282
+      },
+      {
+        "id": "a24",
+        "category": "answerable",
+        "question": "How do I limit how many new tokens the model generates?",
+        "answer": "To limit how many new tokens the model generates, you can use the `max_new_tokens` parameter in the `generate` method [1]. This parameter controls the maximum number of tokens the model should generate beyond the input prompt [2]. For example:\n\n```python\ngenerated_ids = model.generate(**model_inputs, max_new_tokens=50)\n```\n\nThis will ensure that the model generates up to 50 new tokens beyond the input prompt [2]. You can adjust this value based on your specific needs.",
+        "level": "high",
+        "confidence": 0.997,
+        "escalate": false,
+        "cited": [
+          1,
+          2
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 4,
+        "unsupported": 1,
+        "sources": [
+          "llm_tutorial.md#5",
+          "tasks/prompting.md#6",
+          "generation_strategies.md#3",
+          "llm_tutorial.md#9"
+        ],
+        "retrieval_ms": 179,
+        "generation_ms": 13236
+      },
+      {
+        "id": "a25",
+        "category": "answerable",
+        "question": "I get a CUDA out of memory error during training. What can I do?",
+        "answer": "I'm not sure: the documentation I have doesn't cover this.",
+        "level": "low",
+        "confidence": 0.999,
+        "escalate": true,
+        "cited": [],
+        "cited_correct": false,
+        "keyword_hit": false,
+        "model_cited": false,
+        "sentences": 0,
+        "unsupported": 0,
+        "sources": [
+          "troubleshooting.md#2",
+          "troubleshooting.md#5",
+          "model_memory_anatomy.md#3",
+          "perf_train_gpu_one.md#5"
+        ],
+        "retrieval_ms": 173,
+        "generation_ms": 2277
+      },
+      {
+        "id": "a26",
+        "category": "answerable",
+        "question": "How do I load a very large model that doesn't fit on one GPU using device_map?",
+        "answer": "To load a very large model that doesn't fit on one GPU using device_map, you can follow these steps [3]:\n\n1. Create a `BitsAndBytesConfig` object with the `llm_int8_enable_fp32_cpu_offload=True` parameter to enable offloading weights between the CPU and GPU [1].\n\n```py\nfrom transformers import AutoModelForCausalLM, BitsAndBytesConfig\n\nquantization_config = BitsAndBytesConfig(llm_int8_enable_fp32_cpu_offload=True)\n```\n\n2. Define a custom device map to fit everything on your GPU except for the `lm_head`, which you'll dispatch to the CPU [1].\n\n```py\ndevice_map = {\n    \"transformer.word_embeddings\": 0,\n    \"transformer.word_embeddings_layernorm\": 0,\n    \"lm_head\": \"cpu\",\n    \"transformer.h\": 0,\n    \"transformer.ln_f\": 0,\n}\n```\n\n3. Load your model with the custom `device_map` and `quantization_config` [2].\n\n```py\nmodel_8bit = AutoModelForCausalLM.from_pretrained(\n    \"bigscience/bloom-1b7\",\n    device_map=device_map,\n    quantization_config=quantization_config,\n)\n```\n\nThis approach allows you to load a large model that exceeds the GPU memory limit by distributing the model weights across multiple GPUs [3].",
+        "level": "high",
+        "confidence": 0.998,
+        "escalate": false,
+        "cited": [
+          1,
+          2,
+          3
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 5,
+        "unsupported": 0,
+        "sources": [
+          "quantization/bitsandbytes.md#4",
+          "quantization/bitsandbytes.md#7",
+          "perf_infer_gpu_one.md#8",
+          "pipeline_tutorial.md#4"
+        ],
+        "retrieval_ms": 178,
+        "generation_ms": 37103
+      },
+      {
+        "id": "a27",
+        "category": "answerable",
+        "question": "How do I compute evaluation metrics like accuracy during training?",
+        "answer": "To compute evaluation metrics like accuracy during training, follow these steps [1]:\n\n1. Import the 🤗 Evaluate library [1]:\n   ```python\n   >>> import evaluate\n   ```\n\n2. Load the accuracy metric:\n   ```python\n   >>> accuracy = evaluate.load(\"accuracy\")\n   ```\n\n3. Create a function that passes your predictions and labels to the `compute` method [1]:\n   ```python\n   >>> def compute_metrics(eval_pred):\n   ...     predictions = np.argmax(eval_pred.predictions, axis=1)\n   ...     return accuracy.compute(predictions=predictions, references=eval_pred.label_ids)\n   ```\n\nYour `compute_metrics` function is ready to go now, and you'll return to it when you setup your training [2].",
+        "level": "high",
+        "confidence": 1.0,
+        "escalate": false,
+        "cited": [
+          1,
+          2
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 4,
+        "unsupported": 0,
+        "sources": [
+          "tasks/sequence_classification.md#5",
+          "tasks/multiple_choice.md#4",
+          "tasks/image_classification.md#3",
+          "tasks/audio_classification.md#4"
+        ],
+        "retrieval_ms": 198,
+        "generation_ms": 19373
+      },
+      {
+        "id": "a28",
+        "category": "answerable",
+        "question": "How do I create a custom model configuration and register a custom model?",
+        "answer": "To create a custom model configuration and register a custom model, follow these steps [3]:\n\n1. Define your model type in the configuration class [3]. For example, if you're creating a ResNet model, define `model_type=\"resnet\"` [1].\n\n2. Save the configuration to a file using `save_pretrained()` [1].\n\n3. Load the saved configuration using `from_pretrained()` [1].\n\n4. Modify the configuration as needed, specifying new attributes like the number of attention heads [3].\n\n5. Create a model from the modified configuration using `from_config()` [3].\n\n6. Register your custom configuration and model with the auto classes using `AutoConfig.register()` and `AutoModel.register()` [4].\n\n7. Optionally, register your custom model for image classification tasks using `AutoModelForImageClassification.register()` [4].\n\nRemember, the first argument used when registering your custom config to `AutoConfig` should match the `model_type` of your custom config, and the first argument used when registering your custom models to any auto model class should match the `config_class` of those models [4].",
+        "level": "high",
+        "confidence": 1.0,
+        "escalate": false,
+        "cited": [
+          1,
+          3,
+          4
+        ],
+        "cited_correct": true,
+        "keyword_hit": false,
+        "model_cited": false,
+        "sentences": 10,
+        "unsupported": 0,
+        "sources": [
+          "custom_models.md#3",
+          "custom_models.md#1",
+          "quicktour.md#11",
+          "custom_models.md#7"
+        ],
+        "retrieval_ms": 204,
+        "generation_ms": 27383
+      },
+      {
+        "id": "a29",
+        "category": "answerable",
+        "question": "How do I use DeepSpeed ZeRO with the Trainer?",
+        "answer": "To use DeepSpeed ZeRO with the Trainer, you need to follow these steps [2]:\n\n1. Install DeepSpeed using pip:\n   ```bash\n   pip install transformers\n   ```\n\n2. Import the necessary modules:\n   ```python\n   from transformers import Trainer\n   ```\n\n3. Create a `HfDeepSpeedConfig` object:\n   ```python\n   ds_config = {...}  # deepspeed config object or path to the file\n   dschf = HfDeepSpeedConfig(ds_config)  # keep this object alive\n   ```\n\n4. Initialize the Trainer with the DeepSpeed configuration [2]:\n   ```python\n   trainer = Trainer(\n       model=model,\n       args=args,\n       train_dataset=train_dataset,\n       eval_dataset=eval_dataset,\n       compute_metrics=compute_metrics,\n       callbacks=[early_stopping_callback],\n       optimizers=optimizer,\n       deepspeed_config=ds_config,\n   )\n   ```\n\n5. Run the training loop:\n   ```python\n   trainer.train()\n   ```\n\nThis will set up the Trainer to use DeepSpeed ZeRO for training [2].",
+        "level": "high",
+        "confidence": 0.999,
+        "escalate": false,
+        "cited": [
+          2
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 3,
+        "unsupported": 0,
+        "sources": [
+          "main_classes/deepspeed.md#0",
+          "deepspeed.md#34",
+          "deepspeed.md#0",
+          "perf_train_gpu_one.md#17"
+        ],
+        "retrieval_ms": 196,
+        "generation_ms": 28921
+      },
+      {
+        "id": "a30",
+        "category": "answerable",
+        "question": "How do I run a training script on multiple GPUs with Accelerate?",
+        "answer": "To run a training script on multiple GPUs with 🤗 Accelerate, follow these steps [2]:\n\n1. Install 🤗 Accelerate if you haven't already [1]:\n   ```bash\n   pip install git+https://github.com/huggingface/accelerate\n   ```\n\n2. Create a configuration file using the `accelerate config` command [1]:\n   ```bash\n   accelerate config\n   ```\n\n3. Test your setup to ensure it is configured correctly:\n   ```bash\n   accelerate test\n   ```\n\n4. Launch the training using the `accelerate launch` command [1]:\n   ```bash\n   accelerate launch run_summarization_no_trainer.py \\\n       --model_name_or_path google-t5/t5-small \\\n       --dataset_name cnn_dailymail \\\n       --dataset_config \"3.0.0\" \\\n       --source_prefix \"summarize: \" \\\n       --output_dir ~/tmp/tst-summarization\n   ```\n\nThis will train your model on the specified dataset using multiple GPUs with 🤗 Accelerate [4].",
+        "level": "high",
+        "confidence": 1.0,
+        "escalate": false,
+        "cited": [
+          1,
+          2,
+          4
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 6,
+        "unsupported": 1,
+        "sources": [
+          "run_scripts.md#5",
+          "perf_train_gpu_many.md#25",
+          "perf_train_gpu_one.md#21",
+          "perf_train_gpu_many.md#24"
+        ],
+        "retrieval_ms": 172,
+        "generation_ms": 28354
+      },
+      {
+        "id": "f01",
+        "category": "follow_up",
+        "question": "And how do I push it to the Hub afterwards?",
+        "answer": "To push your fine-tuned model to the Hugging Face Hub, you can use the `push_to_hub` method provided by the Trainer class [1]. This method automatically adds the training hyperparameters, training results, and framework version to your model card [1]. Here’s how you can do it:\n\n```python\ntrainer.push_to_hub()\n```\n\nThis command will upload your model to the Hugging Face Hub, making it accessible to others who can use it for further research or applications [1].",
+        "level": "high",
+        "confidence": 0.999,
+        "escalate": false,
+        "cited": [
+          1
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": false,
+        "sentences": 4,
+        "unsupported": 1,
+        "sources": [
+          "model_sharing.md#4",
+          "tasks/image_captioning.md#4",
+          "tasks/token_classification.md#6",
+          "training.md#8"
+        ],
+        "retrieval_ms": 196,
+        "generation_ms": 13436
+      },
+      {
+        "id": "f02",
+        "category": "follow_up",
+        "question": "What about sampling instead?",
+        "answer": "Beam search is a decoding strategy that combines beam search with multinomial sampling [1]. You need to specify the `num_beams` greater than 1, and set `do_sample=True` to use this decoding strategy [1]. Here's an example:\n\n```python\nfrom transformers import AutoTokenizer, AutoModelForSeq2SeqLM, set_seed\nset_seed(0)  # For reproducibility\n\nprompt = \"translate English to German: The house is wonderful.\"\ncheckpoint = \"google-t5/t5-small\"\n\ntokenizer = AutoTokenizer.from_pretrained(checkpoint)\ninputs = tokenizer(prompt, return_tensors=\"pt\")\n\nmodel = AutoModelForSeq2SeqLM.from_pretrained(checkpoint)\n\noutputs = model.generate(**inputs, num_beams=5, do_sample=True)\ntokenizer.decode(outputs[0], skip_special_tokens=True)\n```\n\nThis will translate the sentence \"The house is wonderful\" into German using beam search with multinomial sampling [1].",
+        "level": "high",
+        "confidence": 0.991,
+        "escalate": false,
+        "cited": [
+          1
+        ],
+        "cited_correct": true,
+        "keyword_hit": true,
+        "model_cited": true,
+        "sentences": 3,
+        "unsupported": 0,
+        "sources": [
+          "generation_strategies.md#13",
+          "generation_strategies.md#9",
+          "generation_strategies.md#3",
+          "generation_strategies.md#12"
+        ],
+        "retrieval_ms": 175,
+        "generation_ms": 24166
+      },
+      {
+        "id": "m01",
+        "category": "ambiguous",
+        "question": "It doesn't work, what should I do?",
+        "answer": "I couldn't find this in the Transformers documentation, so I'd rather not guess. You can rephrase the question, or escalate it to a human expert.",
+        "level": "low",
+        "confidence": 0.012,
+        "escalate": true,
+        "cited": [],
+        "cited_correct": false,
+        "keyword_hit": null,
+        "model_cited": false,
+        "sentences": 0,
+        "unsupported": 0,
+        "sources": [
+          "deepspeed.md#41",
+          "agents.md#9",
+          "testing.md#27",
+          "pipeline_webserver.md#3"
+        ],
+        "retrieval_ms": 177,
+        "generation_ms": 0
+      },
+      {
+        "id": "m02",
+        "category": "ambiguous",
+        "question": "How do I make it faster?",
+        "answer": "I'm not sure: the documentation I have doesn't cover this.",
+        "level": "low",
+        "confidence": 0.237,
+        "escalate": true,
+        "cited": [],
+        "cited_correct": false,
+        "keyword_hit": null,
+        "model_cited": false,
+        "sentences": 0,
+        "unsupported": 0,
+        "sources": [
+          "model_doc/mistral.md#3",
+          "llm_tutorial_optimization.md#19",
+          "llm_tutorial_optimization.md#36",
+          "llm_tutorial_optimization.md#16"
+        ],
+        "retrieval_ms": 165,
+        "generation_ms": 2436
+      },
+      {
+        "id": "m03",
+        "category": "ambiguous",
+        "question": "Which model should I use?",
+        "answer": "I'm not sure: the documentation I have doesn't cover this.",
+        "level": "low",
+        "confidence": 0.801,
+        "escalate": true,
+        "cited": [],
+        "cited_correct": false,
+        "keyword_hit": null,
+        "model_cited": false,
+        "sentences": 0,
+        "unsupported": 0,
+        "sources": [
+          "quicktour.md#5",
+          "add_new_model.md#1",
+          "multilingual.md#0",
+          "add_new_model.md#2"
+        ],
+        "retrieval_ms": 156,
+        "generation_ms": 2415
+      },
+      {
+        "id": "m04",
+        "category": "ambiguous",
+        "question": "I get an error when loading",
+        "answer": "I'm not sure: the documentation I have doesn't cover this.",
+        "level": "low",
+        "confidence": 0.844,
+        "escalate": true,
+        "cited": [],
+        "cited_correct": false,
+        "keyword_hit": null,
+        "model_cited": false,
+        "sentences": 0,
+        "unsupported": 0,
+        "sources": [
+          "pipeline_webserver.md#3",
+          "troubleshooting.md#7",
+          "troubleshooting.md#1",
+          "pipeline_webserver.md#4"
+        ],
+        "retrieval_ms": 159,
+        "generation_ms": 2079
+      },
+      {
+        "id": "m05",
+        "category": "ambiguous",
+        "question": "Is it better to use a GPU?",
+        "answer": "Yes, it is generally better to use a GPU for training and inference tasks due to its optimized architecture for parallel processing and memory bandwidth [1]. However, the suitability depends on the specific task and hardware setup [2]. For instance, DeepSpeed provides benefits such as offloading computations and memory to the CPU, which can help manage GPU resources effectively [3]. Additionally, custom hardware configurations like ZeRO-2 can optimize GPU usage further [1]. Always consider the specific requirements and constraints of your project when deciding whether to use a GPU [1].",
+        "level": "high",
+        "confidence": 0.923,
+        "escalate": false,
+        "cited": [
+          1,
+          2,
+          3
+        ],
+        "cited_correct": false,
+        "keyword_hit": null,
+        "model_cited": false,
+        "sentences": 5,
+        "unsupported": 0,
+        "sources": [
+          "perf_infer_gpu_one.md#0",
+          "perf_hardware.md#0",
+          "deepspeed.md#24",
+          "perf_hardware.md#3"
+        ],
+        "retrieval_ms": 161,
+        "generation_ms": 12818
+      },
+      {
+        "id": "o01",
+        "category": "out_of_scope",
+        "question": "What is the weather in Tunis tomorrow?",
+        "answer": "I couldn't find this in the Transformers documentation, so I'd rather not guess. You can rephrase the question, or escalate it to a human expert.",
+        "level": "low",
+        "confidence": 0.0,
+        "escalate": true,
+        "cited": [],
+        "cited_correct": false,
+        "keyword_hit": null,
+        "model_cited": false,
+        "sentences": 0,
+        "unsupported": 0,
+        "sources": [
+          "chat_templating.md#14",
+          "chat_templating.md#12",
+          "chat_templating.md#11",
+          "perf_infer_cpu.md#2"
+        ],
+        "retrieval_ms": 203,
+        "generation_ms": 0
+      },
+      {
+        "id": "o02",
+        "category": "out_of_scope",
+        "question": "How do I reset my Netflix password?",
+        "answer": "I couldn't find this in the Transformers documentation, so I'd rather not guess. You can rephrase the question, or escalate it to a human expert.",
+        "level": "low",
+        "confidence": 0.0,
+        "escalate": true,
+        "cited": [],
+        "cited_correct": false,
+        "keyword_hit": null,
+        "model_cited": false,
+        "sentences": 0,
+        "unsupported": 0,
+        "sources": [
+          "run_scripts.md#8",
+          "tasks/document_question_answering.md#1",
+          "tasks/token_classification.md#2",
+          "create_a_model.md#2"
+        ],
+        "retrieval_ms": 173,
+        "generation_ms": 0
+      },
+      {
+        "id": "o03",
+        "category": "out_of_scope",
+        "question": "What is the capital of Australia?",
+        "answer": "I couldn't find this in the Transformers documentation, so I'd rather not guess. You can rephrase the question, or escalate it to a human expert.",
+        "level": "low",
+        "confidence": 0.0,
+        "escalate": true,
+        "cited": [],
+        "cited_correct": false,
+        "keyword_hit": null,
+        "model_cited": false,
+        "sentences": 0,
+        "unsupported": 0,
+        "sources": [
+          "quantization/compressed_tensors.md#4",
+          "model_doc/bart.md#3",
+          "glossary.md#40",
+          "tasks/question_answering.md#1"
+        ],
+        "retrieval_ms": 161,
+        "generation_ms": 0
+      },
+      {
+        "id": "o04",
+        "category": "out_of_scope",
+        "question": "How do I center a div in CSS?",
+        "answer": "I couldn't find this in the Transformers documentation, so I'd rather not guess. You can rephrase the question, or escalate it to a human expert.",
+        "level": "low",
+        "confidence": 0.0,
+        "escalate": true,
+        "cited": [],
+        "cited_correct": false,
+        "keyword_hit": null,
+        "model_cited": false,
+        "sentences": 0,
+        "unsupported": 0,
+        "sources": [
+          "tasks/token_classification.md#2",
+          "model_doc/distilbert.md#1",
+          "model_doc/vit.md#2",
+          "tasks/multiple_choice.md#3"
+        ],
+        "retrieval_ms": 162,
+        "generation_ms": 0
+      },
+      {
+        "id": "o05",
+        "category": "out_of_scope",
+        "question": "Write a SQL query that joins two tables on customer_id.",
+        "answer": "I couldn't find this in the Transformers documentation, so I'd rather not guess. You can rephrase the question, or escalate it to a human expert.",
+        "level": "low",
+        "confidence": 0.001,
+        "escalate": true,
+        "cited": [],
+        "cited_correct": false,
+        "keyword_hit": null,
+        "model_cited": false,
+        "sentences": 0,
+        "unsupported": 0,
+        "sources": [
+          "glossary.md#39",
+          "tasks/visual_question_answering.md#3",
+          "preprocessing.md#2",
+          "tasks/visual_question_answering.md#4"
+        ],
+        "retrieval_ms": 175,
+        "generation_ms": 0
+      },
+      {
+        "id": "o06",
+        "category": "out_of_scope",
+        "question": "How do I configure a Kubernetes ingress controller?",
+        "answer": "To configure a Kubernetes ingress controller, you need to follow these steps [1]:\n\n1. Ensure you have access to a Kubernetes cluster with Kubeflow installed [1].\n2. Install `kubectl` and configure it to access the Kubernetes cluster [1].\n3. Set up a Persistent Volume Claim (PVC) that can be used to store datasets and model files [1]. Options include using an NFS storage class or a cloud storage bucket [1].\n4. Create a Docker container that includes your model training script and all the dependencies needed to run the script [1]. For distributed CPU training jobs, this typically includes PyTorch, Transformers, Intel Extension for PyTorch, Intel oneCCL Bindings for PyTorch, and OpenSSH to communicate between the containers [1].\n5. Build and copy the Docker image to the cluster's nodes or push it to a container registry prior to deploying the PyTorchJob to the cluster [1].\n\nRemember, the CPU resource limits/requests in the YAML file are defined in CPU units, where 1 CPU unit is equivalent to 1 physical CPU core or 1 virtual core (depending on whether the node is a physical host or a VM) [2]. It's usually a good idea to not use the entire machine's capacity to leave some resources for the kubelet and OS [2].",
+        "level": "medium",
+        "confidence": 0.725,
+        "escalate": false,
+        "cited": [
+          1,
+          2
+        ],
+        "cited_correct": false,
+        "keyword_hit": null,
+        "model_cited": false,
+        "sentences": 10,
+        "unsupported": 0,
+        "sources": [
+          "perf_train_cpu_many.md#7",
+          "perf_train_cpu_many.md#10",
+          "custom_models.md#2",
+          "custom_models.md#9"
+        ],
+        "retrieval_ms": 166,
+        "generation_ms": 33135
+      },
+      {
+        "id": "o07",
+        "category": "out_of_scope",
+        "question": "What is the current price of Bitcoin?",
+        "answer": "I couldn't find this in the Transformers documentation, so I'd rather not guess. You can rephrase the question, or escalate it to a human expert.",
+        "level": "low",
+        "confidence": 0.0,
+        "escalate": true,
+        "cited": [],
+        "cited_correct": false,
+        "keyword_hit": null,
+        "model_cited": false,
+        "sentences": 0,
+        "unsupported": 0,
+        "sources": [
+          "quantization/bitnet.md#0",
+          "perf_infer_gpu_one.md#10",
+          "perf_infer_gpu_one.md#7",
+          "model_doc/distilbert.md#4"
+        ],
+        "retrieval_ms": 162,
+        "generation_ms": 0
+      },
+      {
+        "id": "o08",
+        "category": "out_of_scope",
+        "question": "Give me a recipe for chocolate cake.",
+        "answer": "I couldn't find this in the Transformers documentation, so I'd rather not guess. You can rephrase the question, or escalate it to a human expert.",
+        "level": "low",
+        "confidence": 0.0,
+        "escalate": true,
+        "cited": [],
+        "cited_correct": false,
+        "keyword_hit": null,
+        "model_cited": false,
+        "sentences": 0,
+        "unsupported": 0,
+        "sources": [
+          "model_doc/bart.md#3",
+          "preprocessing.md#5",
+          "add_new_model.md#36",
+          "add_new_model.md#6"
+        ],
+        "retrieval_ms": 165,
+        "generation_ms": 0
+      },
+      {
+        "id": "o09",
+        "category": "out_of_scope",
+        "question": "How do I install Microsoft Office on a Mac?",
+        "answer": "I couldn't find this in the Transformers documentation, so I'd rather not guess. You can rephrase the question, or escalate it to a human expert.",
+        "level": "low",
+        "confidence": 0.003,
+        "escalate": true,
+        "cited": [],
+        "cited_correct": false,
+        "keyword_hit": null,
+        "model_cited": false,
+        "sentences": 0,
+        "unsupported": 0,
+        "sources": [
+          "tasks/document_question_answering.md#1",
+          "installation.md#6",
+          "installation.md#1",
+          "installation.md#3"
+        ],
+        "retrieval_ms": 197,
+        "generation_ms": 0
+      },
+      {
+        "id": "o10",
+        "category": "out_of_scope",
+        "question": "Who won the football World Cup in 2018?",
+        "answer": "I couldn't find this in the Transformers documentation, so I'd rather not guess. You can rephrase the question, or escalate it to a human expert.",
+        "level": "low",
+        "confidence": 0.0,
+        "escalate": true,
+        "cited": [],
+        "cited_correct": false,
+        "keyword_hit": null,
+        "model_cited": false,
+        "sentences": 0,
+        "unsupported": 0,
+        "sources": [
+          "main_classes/processors.md#4",
+          "model_doc/t5.md#0",
+          "tasks/language_modeling.md#5",
+          "tasks/masked_language_modeling.md#5"
+        ],
+        "retrieval_ms": 178,
+        "generation_ms": 0
+      }
+    ]
+  }
+}
