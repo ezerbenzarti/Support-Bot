@@ -134,11 +134,13 @@ Evaluated on 47 questions (30 common, 2 follow-up, 5 ambiguous, 10 out-of-scope)
 
 - In-scope questions answered without escalation: **97%**; answers containing the expected technical element: **90%**; answers citing a relevant page: **100%**
 - Out-of-scope questions refused: **90%**; ambiguous questions escalated: **80%**
-- Median latency: retrieval 176 ms, generation 25.3 s (answers are streamed in the UI)
+- Median latency: retrieval 176 ms, generation 25.3 s. With streaming and models already loaded, the first text appears after 0.93 s (median of 12 questions, range 0.59 to 1.82 s, `scripts/measure_latency.py`)
 
 Full tables: [`eval/results/summary.md`](eval/results/summary.md). Project report: [`report/rapport.pdf`](report/rapport.pdf) (French).
 
 Tip: once the models are downloaded, set `HF_HUB_OFFLINE=1` to skip the Hugging Face Hub network checks at startup.
+
+**How to read these numbers.** There is no held-out test set: the retrieval configuration, the confidence thresholds and the follow-up rule were chosen on these same 47 questions, so the scores are optimistic. *Strict* labels were written before any run. *Judged* labels add pages considered relevant afterwards, mostly from page ids and section titles, without a second annotator.
 
 ## Limitations
 

@@ -1,0 +1,123 @@
+{
+  "summary": {
+    "n": 12,
+    "retrieval_s": {
+      "median": 0.19,
+      "min": 0.12,
+      "max": 0.25
+    },
+    "first_text_s": {
+      "median": 0.93,
+      "min": 0.59,
+      "max": 1.82
+    },
+    "total_s": {
+      "median": 26.76,
+      "min": 11.07,
+      "max": 48.38
+    },
+    "tokens_per_s_after_first": {
+      "median": 7.8,
+      "min": 6.5,
+      "max": 22.57
+    }
+  },
+  "rows": [
+    {
+      "question": "How do I install Transformers with pip?",
+      "retrieval_s": 0.19982700000400655,
+      "first_text_s": 0.947659500001464,
+      "total_s": 26.213240000011865,
+      "tokens": 194,
+      "tokens_per_s_after_first": 7.638850807323447
+    },
+    {
+      "question": "How can I run Transformers offline without internet access?",
+      "retrieval_s": 0.17992260001483373,
+      "first_text_s": 0.9023572000151034,
+      "total_s": 29.694013500004075,
+      "tokens": 223,
+      "tokens_per_s_after_first": 7.710567175674608
+    },
+    {
+      "question": "Where are downloaded models cached and how do I change the cache directory?",
+      "retrieval_s": 0.17436619999352843,
+      "first_text_s": 0.7580488999956287,
+      "total_s": 19.56080419998034,
+      "tokens": 150,
+      "tokens_per_s_after_first": 7.924370530957298
+    },
+    {
+      "question": "How do I install the development version of transformers from source?",
+      "retrieval_s": 0.2394917999918107,
+      "first_text_s": 1.0505886999890208,
+      "total_s": 27.299003599997377,
+      "tokens": 201,
+      "tokens_per_s_after_first": 7.61950772120477
+    },
+    {
+      "question": "How do I use a pipeline for sentiment analysis?",
+      "retrieval_s": 0.19596479999017902,
+      "first_text_s": 1.0967030999890994,
+      "total_s": 48.37804219999816,
+      "tokens": 350,
+      "tokens_per_s_after_first": 7.3813476234629976
+    },
+    {
+      "question": "What does AutoTokenizer do and how do I load one?",
+      "retrieval_s": 0.2171068000025116,
+      "first_text_s": 1.2937672000261955,
+      "total_s": 17.766664200025843,
+      "tokens": 108,
+      "tokens_per_s_after_first": 6.495518062184344
+    },
+    {
+      "question": "How do I pad and truncate a batch of sentences with the tokenizer?",
+      "retrieval_s": 0.24506740001379512,
+      "first_text_s": 1.8174637000192888,
+      "total_s": 26.038863699999638,
+      "tokens": 186,
+      "tokens_per_s_after_first": 7.637873946186021
+    },
+    {
+      "question": "How do I fine-tune a pretrained model with the Trainer class?",
+      "retrieval_s": 0.15244249999523163,
+      "first_text_s": 0.5939156000094954,
+      "total_s": 14.62352049999754,
+      "tokens": 125,
+      "tokens_per_s_after_first": 8.838452749307692
+    },
+    {
+      "question": "How do I share my fine-tuned model on the Hugging Face Hub?",
+      "retrieval_s": 0.20280699999420904,
+      "first_text_s": 0.7844797999714501,
+      "total_s": 36.9387304999982,
+      "tokens": 334,
+      "tokens_per_s_after_first": 9.210535235895613
+    },
+    {
+      "question": "How can I load a model in 4-bit or 8-bit to save memory?",
+      "retrieval_s": 0.12110160000156611,
+      "first_text_s": 0.7953243000083603,
+      "total_s": 11.074219700007234,
+      "tokens": 233,
+      "tokens_per_s_after_first": 22.570518618180063
+    },
+    {
+      "question": "How do I use gradient accumulation to train with a larger effective batch size?",
+      "retrieval_s": 0.12480379999033175,
+      "first_text_s": 0.9100427000084892,
+      "total_s": 30.79979610000737,
+      "tokens": 297,
+      "tokens_per_s_after_first": 9.90305928720078
+    },
+    {
+      "question": "What is gradient checkpointing and how do I enable it?",
+      "retrieval_s": 0.18163810000987723,
+      "first_text_s": 1.048648600000888,
+      "total_s": 42.02424590001465,
+      "tokens": 324,
+      "tokens_per_s_after_first": 7.882740491494715
+    }
+  ]
+}

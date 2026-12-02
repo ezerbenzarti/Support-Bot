@@ -56,7 +56,7 @@
     <tr><td>Étudiant</td><td>Ezer Benzarti</td></tr>
     <tr><td>Enseignant</td><td>Dr Riadh Bouslimi</td></tr>
     <tr><td>Établissement</td><td>ESEN, Université de la Manouba</td></tr>
-    <tr><td>Date</td><td>30 novembre 2026</td></tr>
+    <tr><td>Date</td><td>2 décembre 2026</td></tr>
     <tr><td>Dépôt GitHub</td><td>https://github.com/ezerbenzarti/Support-Bot</td></tr>
   </table>
 </section>
@@ -257,7 +257,8 @@
   <tr><td>Questions ambiguës</td><td class="num">5</td><td>Pas de réponse affirmée sans contexte ; confiance réduite ou escalade</td></tr>
   <tr><td>Hors périmètre</td><td class="num">10</td><td>Refus et escalade (météo, CSS, SQL, Kubernetes…)</td></tr>
 </table>
-<p>Pour chaque question du périmètre, les pages de documentation qui contiennent la réponse ont été notées <i>avant</i> toute expérience (étiquettes « strictes »), ainsi qu'un mot-clé que la réponse doit contenir (par exemple <code>gguf_file</code>). L'examen des résultats a montré que ces étiquettes étaient trop étroites : plusieurs pages répondent souvent à la même question (par exemple, le chargement en 4 bits est expliqué à la fois dans le guide d'inférence GPU et dans le guide PEFT). Suivant la méthode de <i>pooling</i> utilisée dans les campagnes TREC, le premier résultat de chaque configuration a été examiné manuellement et les pages réellement pertinentes ont été ajoutées (étiquettes « jugées »). Les deux mesures sont rapportées.</p>
+<p>Pour chaque question du périmètre, les pages de documentation qui contiennent la réponse ont été notées <i>avant</i> toute expérience (étiquettes « strictes »), ainsi qu'un mot-clé que la réponse doit contenir (par exemple <code>gguf_file</code>). L'examen des résultats a montré que ces étiquettes étaient trop étroites : plusieurs pages répondent souvent à la même question (par exemple, le chargement en 4 bits est expliqué à la fois dans le guide d'inférence GPU et dans le guide PEFT). Suivant la méthode de <i>pooling</i> utilisée dans les campagnes TREC, les pages du premier résultat de chaque configuration ont été reprises et celles estimées pertinentes ont été ajoutées (étiquettes « jugées »). Ce jugement s'appuie surtout sur l'identifiant de la page et le titre de la section, et non sur une lecture intégrale de chaque passage ; il n'a pas été vérifié par un second annotateur. Il est donc plus fragile que les étiquettes strictes. Les deux mesures sont rapportées, et les mesures strictes sont les plus prudentes.</p>
+<p><b>Absence de jeu de test séparé.</b> Les mêmes 47 questions ont servi à choisir la configuration de recherche finale, les seuils de confiance et la règle des questions de suivi, puis à calculer les scores ci-dessous. Ces scores sont donc <b>optimistes</b> : ils décrivent le comportement du système sur des questions déjà utilisées pour le régler, et non sa performance sur des questions nouvelles.</p>
 <p>Mesures : <b>Hit@k</b> (la bonne page est parmi les k premiers passages), <b>MRR@10</b> (moyenne de l'inverse du rang de la première bonne page), taux de réponse, taux d'abstention, présence du mot-clé attendu, exactitude des citations et latence.</p>
 
 <h3>8.2 Recherche : étude d'ablation</h3>
@@ -267,7 +268,7 @@
 <tr><td>Hybride (RRF)</td><td class='num'>0,84</td><td class='num'>0,88</td><td class='num'>1,00</td><td class='num'>0,92</td><td class='num'>40 ms</td></tr>
 <tr><td>Hybride + re-ranking</td><td class='num'>0,78</td><td class='num'>0,91</td><td class='num'>1,00</td><td class='num'>0,95</td><td class='num'>169 ms</td></tr>
 <tr class='best'><td>Final : hybride + re-ranking fusionné</td><td class='num'>0,88</td><td class='num'>0,94</td><td class='num'>1,00</td><td class='num'>0,96</td><td class='num'>167 ms</td></tr>
-</table><div class='caption'>Tableau 1. Ablation de la recherche sur les 32 questions du périmètre. Hit@1 strict : étiquettes fixées avant les expériences ; jugé : après examen manuel du premier résultat de chaque configuration. Latence mesurée sur GPU (RTX 3050), modèles déjà chargés.</div>
+</table><div class='caption'>Tableau 1. Ablation de la recherche sur les 32 questions du périmètre. Hit@1 strict : étiquettes fixées avant les expériences ; jugé : après ajout de pages estimées pertinentes parmi le premier résultat de chaque configuration. Latence mesurée sur GPU (RTX 3050), modèles déjà chargés.</div>
 <figure>
 <img src="../eval/results/retrieval_ablation.png" style="width:88%">
 <div class="caption">Figure 2. Qualité de la recherche selon la configuration (32 questions du périmètre).</div>
@@ -306,7 +307,7 @@
 <tr><td>Questions ambiguës</td><td class='num'>5</td><td class='num'>1</td><td class='num'>0</td><td class='num'>4</td><td class='num'>–</td><td class='num'>2,4 s</td></tr>
 <tr><td>Hors périmètre</td><td class='num'>10</td><td class='num'>0</td><td class='num'>1</td><td class='num'>9</td><td class='num'>–</td><td class='num'>33,1 s</td></tr>
 </table><div class='caption'>Tableau 3. Résultats de bout en bout par catégorie (modèle local Qwen2.5-1.5B-Instruct). *Parmi les réponses non escaladées : la réponse contient l'élément clé attendu (nom d'argument, de fonction ou de variable). « – » : pas de génération (refus avant le LLM).</div>
-<p>Sur les questions du périmètre, 97 % sont traitées sans escalade ; 90 % des réponses contiennent l'élément technique attendu et 100 % citent une page pertinente. Le modèle n'a écrit lui-même des citations que dans 6 % des réponses : les autres proviennent de l'attribution a posteriori (section 5.3). En moyenne, 10 % des phrases des réponses ne sont rattachées à aucun passage : il s'agit surtout de phrases génériques (introduction, conclusion, conseil général). 90 % des questions hors périmètre sont refusées et 80 % des questions ambiguës sont escaladées. La génération prend 25,3 s en médiane sur la RTX 3050 (environ 7,5 jetons par seconde, voir section 10) ; la recherche, 0,18 s.</p>
+<p>Sur les questions du périmètre, 97 % sont traitées sans escalade ; 90 % des réponses contiennent l'élément technique attendu et 100 % citent une page pertinente. Le modèle n'a écrit lui-même des citations que dans 6 % des réponses : les autres proviennent de l'attribution a posteriori (section 5.3). En moyenne, 10 % des phrases des réponses ne sont rattachées à aucun passage : il s'agit surtout de phrases génériques (introduction, conclusion, conseil général). 90 % des questions hors périmètre sont refusées et 80 % des questions ambiguës sont escaladées. La génération prend 25,3 s en médiane sur la RTX 3050 (voir section 10) ; la recherche, 0,18 s.</p>
 
 <h3>8.5 Analyse des échecs</h3>
 <p>Liste exhaustive des cas où le comportement ne correspond pas à l'attendu :</p><ul><li><b>a04</b> « How do I install the development version of transformers from source? » : réponse donnée sans l'élément clé attendu ; début de la réponse : <i>To install the development version of transformers from source, follow these steps [1]:
@@ -400,23 +401,24 @@ Remember, the CPU resource limits/requests in the YAML file are defined in CPU u
   <li><b>Confiance = pertinence, pas exactitude.</b> Le score du re-ranker mesure si un passage traite du sujet de la question. C'est un excellent signal pour détecter les questions hors périmètre, mais une réponse peut être incorrecte avec une confiance élevée.</li>
   <li><b>Questions ambiguës.</b> Une question vague comme « How do I make it faster? » trouve des passages pertinents (la documentation parle beaucoup de vitesse) et reçoit une réponse au lieu d'une demande de précision.</li>
   <li><b>Questions frontières.</b> La question sur Kubernetes, prévue hors périmètre, est en partie couverte par la documentation (entraînement distribué sur Kubernetes) ; le système la traite comme pertinente. C'est discutable plutôt que faux.</li>
-  <li><b>Évaluation de taille modeste.</b> 47 questions écrites et jugées par une seule personne : les pourcentages ont une incertitude de plusieurs points, et les étiquettes jugées peuvent comporter un biais.</li>
-  <li><b>Latence de génération.</b> Sur la RTX 3050 du portable, la génération atteint environ 7,5 jetons par seconde : le GPU reste peu utilisé et le coût est dominé par la boucle de génération pas à pas de Python sous Windows (compilation <code>torch.compile</code> indisponible sur cette plateforme). Une réponse complète prend donc une vingtaine de secondes ; l'affichage progressif (<i>streaming</i>) fait apparaître les premiers mots en environ une seconde. Un serveur d'inférence optimisé (Ollama/llama.cpp, vLLM) réduirait fortement ce temps.</li>
+  <li><b>Évaluation modeste et optimiste.</b> 47 questions seulement, sans second annotateur : les pourcentages ont une incertitude de plusieurs points, et les étiquettes jugées, attribuées surtout d'après les titres, peuvent comporter un biais. Les réglages ont été choisis sur ces mêmes questions (section 8.1) ; il faudrait un jeu de test nouveau pour estimer la performance réelle.</li>
+  <li><b>Latence de génération.</b> Sur la RTX 3050 du portable, la génération est lente : 7,8 jetons par seconde en médiane. La cause n'a pas été établie (aucun profilage n'a été réalisé). Une réponse complète prend 27 s en médiane. L'affichage progressif (<i>streaming</i>) rend l'attente plus acceptable : le premier texte apparaît après 0,93 s en médiane (de 0,59 à 1,82 s), mesuré sur 12 questions avec <code>scripts/measure_latency.py</code>, modèles déjà chargés et hors interface web. La première question après le démarrage inclut en plus le chargement des modèles, non mesuré ici. Un serveur d'inférence optimisé (Ollama/llama.cpp, vLLM) pourrait réduire ce temps ; cela n'a pas été testé.</li>
   <li><b>Corpus figé.</b> Une seule version de la documentation ; les fonctionnalités plus récentes ne sont pas couvertes.</li>
 </ul>
 <h3>Pistes d'amélioration</h3>
 <ul>
+  <li>Constituer un jeu de test séparé, jamais utilisé pour les réglages, annoté par deux personnes.</li>
   <li>Utiliser un modèle plus grand (Qwen2.5-7B via Ollama, ou Claude), déjà pris en charge par la configuration.</li>
   <li>Détecter les questions ambiguës (requête courte, passages issus de pages très différentes) et demander une précision plutôt que répondre.</li>
   <li>Vérifier l'exactitude des réponses par un modèle d'inférence textuelle (NLI) entre chaque phrase et son passage, plutôt qu'une simple similarité.</li>
   <li>Ajouter des tickets réels (issues GitHub de Transformers) au corpus pour couvrir les erreurs fréquentes.</li>
   <li>Affiner l'encodeur ou le re-ranker sur des paires question/passage du domaine.</li>
   <li>Réécriture des questions de suivi par le modèle de langage plutôt que par une règle.</li>
-  <li>Servir le modèle avec un moteur d'inférence optimisé (llama.cpp via Ollama, quantification 4 bits) pour diviser la latence.</li>
+  <li>Servir le modèle avec un moteur d'inférence optimisé (llama.cpp via Ollama, quantification 4 bits) et mesurer le gain de latence.</li>
 </ul>
 
 <h2>11. Conclusion</h2>
-<p>SupportBot remplit le cahier des charges du projet 3 : il répond aux questions courantes sur la bibliothèque Transformers à partir de sa documentation officielle, cite ses sources, signale son incertitude et propose l'escalade vers un humain, dans une interface de support avec historique et journalisation. L'évaluation montre une recherche fiable (1,00 de Hit@4 pour la configuration finale) et une séparation très nette entre questions du périmètre et questions hors sujet, ce qui permet de refuser les secondes avant même d'appeler le modèle de langage. Les expériences ont aussi guidé la conception : fusion du re-ranker avec la recherche dense, attribution a posteriori des citations, vérification de l'ancrage et correction de la gestion des questions de suivi. Le tout fonctionne entièrement en local sur un ordinateur portable équipé d'un GPU de 6 Go.</p>
+<p>SupportBot remplit le cahier des charges du projet 3 : il répond aux questions courantes sur la bibliothèque Transformers à partir de sa documentation officielle, cite ses sources, signale son incertitude et propose l'escalade vers un humain, dans une interface de support avec historique et journalisation. Sur les 47 questions d'évaluation, qui ont aussi servi aux réglages, la recherche est fiable (1,00 de Hit@4 pour la configuration finale) et la séparation est très nette entre questions du périmètre et questions hors sujet, ce qui permet de refuser les secondes avant même d'appeler le modèle de langage. Les expériences ont aussi guidé la conception : fusion du re-ranker avec la recherche dense, attribution a posteriori des citations, vérification de l'ancrage et correction de la gestion des questions de suivi. Le tout fonctionne entièrement en local sur un ordinateur portable équipé d'un GPU de 6 Go.</p>
 
 <h2 class="pb">Annexe : installation et exécution</h2>
 <pre>git clone https://github.com/ezerbenzarti/Support-Bot supportbot

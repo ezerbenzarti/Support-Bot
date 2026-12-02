@@ -45,8 +45,8 @@ def history_of(q: dict) -> list[dict]:
 
 def retrieval_eval(ret: Retriever, qs: list[dict], k: int) -> dict:
     """Strict labels = pages written down before running anything (expected_sources).
-    Judged labels = strict + pages found relevant by manually reviewing the pooled
-    top-1 results of every configuration (relevant_sources), as in TREC-style pooling."""
+    Judged labels = strict + pages judged relevant among the pooled top-1 results of every
+    configuration (relevant_sources), mostly from page ids and section titles."""
     targets = [q for q in qs if q["expected_sources"]]
     res = {}
     for mode in MODES:
@@ -177,8 +177,9 @@ def plots(retr: dict, cal: dict, k: int) -> None:
 
 def write_markdown(retr, cal, e2e, k) -> None:
     lines = ["# Evaluation results", "", "## Retrieval ablation", "",
-             "Strict = gold pages fixed before any run. Judged = strict + pages confirmed relevant "
-             "by manual review of the pooled top-1 results of all configurations.", "",
+             "Strict = gold pages fixed before any run. Judged = strict + "
+             "pages judged relevant among the pooled top-1 results of all configurations, mostly from page ids and section titles (no full reading of every passage, no second annotator)."
+             " The same questions were used to choose the configuration and thresholds, so all scores are optimistic.", "",
              f"| Configuration | Hit@1 strict | Hit@{k} strict | MRR strict | Hit@1 judged | Hit@{k} judged | MRR judged | Median latency (ms) |",
              "|---|---|---|---|---|---|---|---|"]
     for m, r in retr.items():

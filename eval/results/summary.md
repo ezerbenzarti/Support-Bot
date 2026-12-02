@@ -2,7 +2,7 @@
 
 ## Retrieval ablation
 
-Strict = gold pages fixed before any run. Judged = strict + pages confirmed relevant by manual review of the pooled top-1 results of all configurations.
+Strict = gold pages fixed before any run. Judged = strict + pages judged relevant among the pooled top-1 results of all configurations, mostly from page ids and section titles (no full reading of every passage, no second annotator). The same questions were used to choose the configuration and thresholds, so all scores are optimistic.
 
 | Configuration | Hit@1 strict | Hit@4 strict | MRR strict | Hit@1 judged | Hit@4 judged | MRR judged | Median latency (ms) |
 |---|---|---|---|---|---|---|---|

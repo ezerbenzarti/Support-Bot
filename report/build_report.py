@@ -73,7 +73,7 @@ def retrieval_table(retr, k):
                     f"<td class='num'>{f2(j['hit@1'])}</td><td class='num'>{f2(j[f'hit@{k}'])}</td>"
                     f"<td class='num'>{f2(j['mrr@10'])}</td><td class='num'>{r['latency_ms']:.0f} ms</td></tr>")
     rows.append("</table><div class='caption'>Tableau 1. Ablation de la recherche sur les 32 questions du périmètre. "
-                "Hit@1 strict : étiquettes fixées avant les expériences ; jugé : après examen manuel du premier "
+                "Hit@1 strict : étiquettes fixées avant les expériences ; jugé : après ajout de pages estimées pertinentes parmi le premier "
                 "résultat de chaque configuration. Latence mesurée sur GPU (RTX 3050), modèles déjà chargés.</div>")
     return "\n".join(rows)
 
@@ -222,7 +222,7 @@ def comments(retr, cal, summ, k):
         "passage : il s'agit surtout de phrases génériques (introduction, conclusion, conseil général). "
         f"{pct(summ['out_of_scope_rejection_rate'])} des questions hors périmètre sont refusées et "
         f"{pct(summ['ambiguous_escalation_rate'])} des questions ambiguës sont escaladées. La génération prend "
-        f"{gen_s} s en médiane sur la RTX 3050 (environ 7,5 jetons par seconde, voir section 10) ; "
+        f"{gen_s} s en médiane sur la RTX 3050 (voir section 10) ; "
         f"la recherche, {f2(summ['median_retrieval_ms'] / 1000)} s.")
     return retrieval, calibration, e2e
 
@@ -242,11 +242,15 @@ def main():
     if not e2e:
         sys.exit("Run `python scripts/evaluate.py --llm` first: the report needs end-to-end results.")
     rows, summ = e2e["rows"], e2e["summary"]
+    lat = json.loads((ROOT / "eval/results/latency.json").read_text(encoding="utf-8"))["summary"]
     qs = [json.loads(line) for line in open(ROOT / "eval/questions.jsonl", encoding="utf-8") if line.strip()]
     bc = cal["by_category"]
     oos = sorted(bc["out_of_scope"])
     rc, cc, ec = comments(retr, cal, summ, k)
     values = {
+        "lat_n": lat["n"], "lat_first": f2(lat["first_text_s"]["median"]), "lat_first_min": f2(lat["first_text_s"]["min"]),
+        "lat_first_max": f2(lat["first_text_s"]["max"]), "lat_total": f"{lat['total_s']['median']:.0f}",
+        "lat_tps": f"{lat['tokens_per_s_after_first']['median']:.1f}".replace(".", ","),
         "author": esc(args.author), "repo_url": esc(args.repo), "date": fr_date(date.today()),
         **corpus_stats(), **versions(),
         "architecture_svg": (REPORT / "architecture.svg").read_text(encoding="utf-8"),
